@@ -1,0 +1,17 @@
+== 1-new-testOpenAhead
+SAW the hand is the home screen
+SAW this week: opened row-2548. Report: planned 91 days ahead, 112 days, earlier more, later more
+SAW this week: done. Report: planned 91 days ahead, 112 days, earlier more, later more
+SAW later: opened row-2567. Report: planned 91 days ahead, 112 days, earlier more, later more
+SAW later: done. Report: planned 91 days ahead, 112 days, earlier more, later more
+SAW later: opened row-2585. Report: planned 91 days ahead, 112 days, earlier more, later more
+SAW later: done. Report: planned 91 days ahead, 112 days, earlier more, later more
+SAW later: opened row-2606. Report: planned 91 days ahead, 128 days, earlier more, later end
+SAW later: done. Report: planned 91 days ahead, 128 days, earlier more, later end
+SAW newest: opened row-2633. Report: planned 91 days ahead, 128 days, earlier more, later end
+SAW newest: done. Report: planned 91 days ahead, 128 days, earlier more, later end
+== 2-new-testLaterWeeks
+SAW the hand is the home screen
+SAW the newest end. Report: planned 182 days ahead, 219 days, earlier more, later end
+SAW back. Report: planned 182 days ahead, 219 days, earlier more, later end
+SAW opened again and moved. Report: planned 182 days ahead, 219 days, earlier more, later end
