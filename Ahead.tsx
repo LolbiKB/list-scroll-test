@@ -87,9 +87,9 @@ const heldTo = (state: State, front: { newest: number; future: Edge } | null): S
 function List({ record, mondays, old, pad }: { record: Record; mondays: boolean; old: boolean; pad: number }) {
   const state = useSyncExternalStore(record.subscribe, record.get, record.get);
   const list = useRef<FlatList<Line>>(null);
-  const [rows, room, heldProps, going] = useHeldRow(list);
+  const [rows, room, heldProps, settling] = useHeldRow(list);
   const [moving, setMoving] = useState(false);
-  const busy = moving || (!old && going);
+  const busy = moving || (!old && settling);
   const [last, setLast] = useState(old ? Infinity : monday + weeksAhead - 1);
   const front = useRef<{ newest: number; future: Edge } | null>(null);
   const shown = useMemo(() => endedOn(state, last), [state, last]);
@@ -203,6 +203,7 @@ export function Ahead() {
   const [slow, setSlow] = useState(false);
   const [book, setBook] = useState(0);
   const [opened, setOpened] = useState(true);
+  useState(() => ruler?.mark(-1));
   const record = useMemo(() => new Record(middle + to), [to, mondays, old, book]);
   record.wait = slow ? 1500 : 300;
   const { days, past, future } = useSyncExternalStore(record.subscribe, record.get, record.get);

@@ -14,8 +14,12 @@ const contentOf = (list: HeldList | null) =>
 const measure = (boxes: Box[]): Measured => boxes.map((box) => [box, box.getBoundingClientRect().height]);
 const growth = (rows: Measured) => rows.reduce((sum, [box, height]) => sum + box.getBoundingClientRect().height - height, 0);
 
-/** Empty room past each end, the last offset the list was put at, and whether it is still on its way there. */
-type Place = { newest: number; past: number; offset?: number; going: boolean };
+/**
+ * Empty room past each end, the last offset the list was put at, and how far that has come. `going`: on its way there.
+ * `holding`: it arrived, and iOS was told to hold its place again. A row that joined at once could reach iOS together with
+ * that, before it holds anything, and would push the list. `free`: rows may join.
+ */
+type Place = { newest: number; past: number; offset?: number; stage: 'going' | 'holding' | 'free' };
 /**
  * A list finds its place again by the first line it may hold on to, so rows can only join before that line. The newest line
  * of all may be words that stay the newest ("Getting later days"), so it is passed over.
@@ -29,7 +33,8 @@ const surelyDrawn = 500;
  *
  * iOS draws a new layout and obeys scrollToOffset in two steps, and now and then a frame falls between them. So the
  * place also goes with the layout, as `contentOffset`. `maintainVisibleContentPosition` would move the list from there,
- * so it waits until the list says it has arrived, and no row may join before then (`going`, the last of what this returns).
+ * so it waits until the list says it has arrived, and no row may join until iOS holds the place again (the last of what
+ * this returns).
  */
 export function useHeldRow(list: RefObject<HeldList | null>) {
   /** Where the list is and how tall it is. Its onScroll and onLayout keep these. */
@@ -37,11 +42,12 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
   const rows = useRef(new Map<string, { box: Box | null; ref: (box: Box | null) => void }>()).current;
   const before = useRef<{ offset: number; rows: Measured } | null>(null);
   // At either end the list cannot move far enough to hold a line, so it gets that much empty room past its last row.
-  const [place, setPlace] = useState<Place>({ newest: 0, past: 0, going: false });
-  const { newest, past, offset, going } = place;
+  const [place, setPlace] = useState<Place>({ newest: 0, past: 0, stage: 'free' });
+  const { newest, past, offset, stage } = place;
+  const going = stage === 'going';
   // iOS moves only to a contentOffset that differs from the last one it was given, which at first is 0.
   const put = (next: { newest: number; past: number }, to: number) =>
-    setPlace({ ...next, offset: to === (offset ?? 0) ? to + 0.01 : to, going: true });
+    setPlace({ ...next, offset: to === (offset ?? 0) ? to + 0.01 : to, stage: 'going' });
 
   // The new heights are read, and the list told, before the change is drawn.
   useLayoutEffect(() => {
@@ -60,10 +66,11 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
     list.current?.scrollToOffset({ offset, animated: false });
     at.offset = offset;
   }, [place]);
-  const arrived = () => setPlace((now) => (now.going ? { ...now, going: false } : now));
+  const pass = (from: Place['stage'], to: Place['stage']) => setPlace((now) => (now.stage === from ? { ...now, stage: to } : now));
+  const arrived = () => pass('going', 'holding');
   useEffect(() => {
-    if (!going) return;
-    const late = setTimeout(arrived, surelyDrawn);
+    if (stage === 'free') return;
+    const late = setTimeout(going ? arrived : () => pass('holding', 'free'), surelyDrawn);
     return () => clearTimeout(late);
   }, [place]);
 
@@ -109,5 +116,5 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
     contentOffset: offset === undefined ? undefined : { x: 0, y: offset },
     maintainVisibleContentPosition: going ? undefined : { minIndexForVisible: firstHeld },
   }), [offset, going]);
-  return [tools, { newest, past }, props, going] as const;
+  return [tools, { newest, past }, props, stage !== 'free'] as const;
 }
