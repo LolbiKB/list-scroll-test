@@ -1,0 +1,28 @@
+Application, 0x108835b80, pid: 3317, label: 'ListScrollTest' <App element pid: 3317>
+  Window (Main), 0x108836080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4389191680.3>
+    Other, 0x108835cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4440953856.4>
+      Other, 0x1088361c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4440954496.5>
+        Other, 0x108836440, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4440952576.6>
+          Other, 0x108836580, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4390963712.7>
+            Other, 0x108836300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4438458368.8>
+              Other, 0x1088375c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4389324032.9>
+                Other, 0x108834c80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 3317, elementOrHash.elementID: 4520015872.546>
+                Button, 0x108835e00, {{16.0, 70.0}, {72.0, 34.3}}, identifier: 'plan-42', label: 'plan-42' <AX element pid: 3317, elementOrHash.elementID: 4493326336.314>
+                Button, 0x108834dc0, {{96.0, 70.0}, {72.0, 34.3}}, identifier: 'plan-56', label: 'plan-56' <AX element pid: 3317, elementOrHash.elementID: 4493325440.313>
+                Button, 0x1088352c0, {{176.0, 70.0}, {71.0, 34.3}}, identifier: 'plan-70', label: 'plan-70' <AX element pid: 3317, elementOrHash.elementID: 4520016768.547>
+                Button, 0x108835180, {{255.0, 70.0}, {70.0, 34.3}}, identifier: 'plan-91', label: 'plan-91' <AX element pid: 3317, elementOrHash.elementID: 4520067072.548>
+                Button, 0x108835540, {{16.0, 112.3}, {78.0, 34.3}}, identifier: 'plan-133', label: 'plan-133' <AX element pid: 3317, elementOrHash.elementID: 4520067968.549>
+                Button, 0x108835400, {{102.0, 112.3}, {78.0, 34.3}}, identifier: 'plan-182', label: 'plan-182' <AX element pid: 3317, elementOrHash.elementID: 4520068864.550>
+                Button, 0x108835680, {{188.0, 112.3}, {78.7, 34.3}}, identifier: 'mondays', label: 'mondays' <AX element pid: 3317, elementOrHash.elementID: 4520069760.551>
+                Button, 0x1088366c0, {{274.7, 112.3}, {43.0, 34.3}}, identifier: 'old', label: 'old' <AX element pid: 3317, elementOrHash.elementID: 4493324544.312>
+                Button, 0x108836940, {{325.7, 112.3}, {51.3, 34.3}}, identifier: 'slow', label: 'slow' <AX element pid: 3317, elementOrHash.elementID: 4520070656.552>
+                Button, 0x108836a80, {{16.0, 154.7}, {69.7, 34.3}}, identifier: 'opened', label: 'opened' <AX element pid: 3317, elementOrHash.elementID: 4520071552.553>
+                Button, 0x108836800, {{93.7, 154.7}, {60.0, 34.3}}, identifier: 'go-14', label: 'go-14' <AX element pid: 3317, elementOrHash.elementID: 4520073344.554>
+                Button, 0x108836bc0, {{161.7, 154.7}, {61.7, 34.3}}, identifier: 'go-42', label: 'go-42' <AX element pid: 3317, elementOrHash.elementID: 4520074240.555>
+                Button, 0x108836e40, {{231.3, 154.7}, {61.0, 34.3}}, identifier: 'go-70', label: 'go-70' <AX element pid: 3317, elementOrHash.elementID: 4520075136.556>
+                Button, 0x108836f80, {{300.3, 154.7}, {62.0, 34.3}}, identifier: 'go-98', label: 'go-98' <AX element pid: 3317, elementOrHash.elementID: 4520076032.557>
+                Button, 0x108836d00, {{16.0, 197.0}, {67.7, 34.3}}, identifier: 'go-126', label: 'go-126' <AX element pid: 3317, elementOrHash.elementID: 4520076928.558>
+                Button, 0x1088370c0, {{91.7, 197.0}, {68.0, 34.3}}, identifier: 'go-168', label: 'go-168' <AX element pid: 3317, elementOrHash.elementID: 4520077824.559>
+                StaticText, 0x108837200, {{16.0, 239.3}, {370.0, 36.3}}, identifier: 'report', label: 'Report: planned 91 days ahead, old, 56 days, earlier more, later more, middle 2546' <AX element pid: 3317, elementOrHash.elementID: 4389194752.26>
+                  StaticText, 0x108837480, {{16.0, 239.3}, {370.0, 36.3}}, label: 'Report: planned 91 days ahead, old, 56 days, earlier more, later more, middle 2546' <AX element pid: 3317, elementOrHash.elementID: 4528048480.732>
+                Other, 0x108837340, {{0.0, 283.7}, {402.0, 0.3}} <AX element pid: 3317, elementOrHash.elementID: 4520072448.560>

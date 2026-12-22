@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "27B23C60-6299-43AB-A68E-3A62C3C33A92.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.example_0_D90301AF-EF5F-4BC1-87D4-97620B35FE53.listscrolltest",
+        "timestamp" : 1797948748.12
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "CC5311CD-28EC-4814-A927-B79D7C21B9F0",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 02.12.28 PM",
+        "timestamp" : 1797948748.12
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "4C3C42DB-802A-4BB3-8643-3446E6B71A44",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-22 at 02.12.23 PM",
+        "timestamp" : 1797948743.467
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "15753D81-B930-4ED1-808C-F1F7DA9CF705",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-22 at 02.12.21 PM",
+        "timestamp" : 1797948741.95
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "5C630162-6F12-4424-AF4C-3DB6D0DC53EA.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-22 at 02.12.11 PM.mp4",
+        "timestamp" : 1797948731.66
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "0DB2BAFB-7E73-444B-BDDB-E52D1AF6D8AD.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.example_0_BA67457A-24B1-4DB3-B6B5-7F9C21D76F64.listscrolltest",
+        "timestamp" : 1797948747.712
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "EB6B2BCE-84F0-4507-9B5C-10CC22851BA3",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 02.12.27 PM",
+        "timestamp" : 1797948747.712
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testGoAhead()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testGoAhead"
+  }
+]
