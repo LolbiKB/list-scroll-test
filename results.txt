@@ -1,0 +1,7 @@
+== 1-long-testLongWayBack
+SAW the hand is the home screen
+SAW far back, first row row-1932. Report: upside down, 683 days, earlier more
+SAW down again, first row row-2557. Report: upside down, 683 days, earlier more
+== 2-bounce-testPullPastTheTop
+SAW the hand is the home screen
+SAW pulled: first row row-2442, then row-2436. Report: upside down, 179 days, earlier more
