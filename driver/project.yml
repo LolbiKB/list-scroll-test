@@ -1,0 +1,25 @@
+name: Driver
+options:
+  bundleIdPrefix: com.example.listscrolltest
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: NO
+    COMPILER_INDEX_STORE_ENABLE: NO
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host.swift]
+  ScrollTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ScrollTests.swift]
+    dependencies: [{ target: Host }]
+    settings: { base: { TEST_TARGET_NAME: Host } }
+schemes:
+  Driver:
+    build: { targets: { Host: all, ScrollTests: [test] } }
+    test: { targets: [ScrollTests] }

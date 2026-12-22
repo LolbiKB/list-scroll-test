@@ -1,0 +1,89 @@
+name: scroll
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'One Mac per entry; each holds name:buttons:test items'
+        required: true
+concurrency: { group: scroll }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: products
+          key: products-${{ hashFiles('*.ts', '*.tsx', '*.js', 'app.json', 'package-lock.json', 'driver/*.swift', 'driver/project.yml') }}
+      - name: Driver
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip
+          echo "4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          cd driver && "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
+          xcodebuild build-for-testing -project Driver.xcodeproj -scheme Driver -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd-driver" ARCHS=arm64 > "$RUNNER_TEMP/driver.log" 2>&1 \
+            || { grep -E "error:|BUILD" "$RUNNER_TEMP/driver.log" | sort -u | head -20; exit 1; }
+          mkdir -p ../products/driver && cp -R "$RUNNER_TEMP"/dd-driver/Build/Products/* ../products/driver/
+      - name: App
+        if: steps.cache.outputs.cache-hit != 'true'
+        env: { EXPO_NO_TELEMETRY: "1", LANG: en_US.UTF-8 }
+        run: |
+          npm ci --no-audit --no-fund
+          npx expo prebuild -p ios --no-install
+          (cd ios && pod install) > "$RUNNER_TEMP/pods.log" 2>&1 || { tail -30 "$RUNNER_TEMP/pods.log"; exit 1; }
+          work=$(ls -d ios/*.xcworkspace); scheme=$(basename "$work" .xcworkspace)
+          xcodebuild -workspace "$work" -scheme "$scheme" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/app.log" 2>&1 \
+            || { grep -E "error:|BUILD" "$RUNNER_TEMP/app.log" | sort -u | head -30; exit 1; }
+          mkdir -p products/app && cp -R "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/"$scheme".app products/app/
+      - run: tar -cf products.tar products
+      - uses: actions/upload-artifact@v4
+        with: { name: products, path: products.tar, retention-days: 1 }
+
+  scroll:
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions: { contents: write }
+    strategy:
+      fail-fast: false
+      matrix:
+        items: ${{ fromJSON(inputs.plan) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: products }
+      - run: tar -xf products.tar
+      - name: Start the iPhone
+        run: |
+          id=$(xcrun simctl list devices available | sed -n 's/^ *iPhone 17 (\([0-9A-F-]*\)).*/\1/p' | tail -1)
+          [ -n "$id" ] || id=$(xcrun simctl create "iPhone 17" "iPhone 17")
+          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl install "$id" products/app/*.app
+      - name: Move the list
+        timeout-minutes: 32
+        env: { ITEMS: "${{ matrix.items }}" }
+        run: |
+          mkdir -p out && (xcodebuild -version; xcrun simctl list devices booted) > out/versions.txt
+          driver/run.sh out "$SIM" "$(ls "$PWD"/products/driver/*.xctestrun)" $ITEMS
+      - name: Hand back the recordings
+        if: always()
+        env: { TOKEN: "${{ github.token }}", JOB: "${{ strategy.job-index }}" }
+        run: |
+          cd out && echo "$GITHUB_SHA" > commit.txt
+          for r in *.xcresult; do
+            xcrun xcresulttool export attachments --path "$r" --output-path "${r%.xcresult}-shots" > /dev/null || true; rm -rf "$r"
+          done
+          for f in $(find . -name '*.log' -size +2M); do tail -c 400000 "$f" > "$f.end" && rm "$f"; done
+          for f in $(find . -name '*.mov' -size +90M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
+          git init -q -b "results/$GITHUB_RUN_ID-$JOB" && git add . \
+            && git -c user.name=scroll-test -c user.email=noreply@github.com commit -q -m "Recordings of run $GITHUB_RUN_ID"
+          git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD

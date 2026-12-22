@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ListScrollTest",
+    "slug": "list-scroll-test",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "com.example.listscrolltest",
+      "supportsTablet": false,
+      "infoPlist": { "CADisableMinimumFrameDurationOnPhone": true }
+    }
+  }
+}
