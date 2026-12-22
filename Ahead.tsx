@@ -5,7 +5,7 @@ import { FlatList, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Row, ruler, s } from './App';
 import { useHeldRow, type Box } from './held';
-import { middle, span, type Day } from './pages';
+import { dateOf, middle, span, type Day } from './pages';
 
 const pageDays = 56;
 const monday = middle - 1; // today is a Tuesday
@@ -75,6 +75,9 @@ function linesOf({ days, past, future }: State, mondays: boolean, old: boolean):
 }
 
 const weeksAhead = 28;
+/** After a day that is gone to: enough to fill the screen, and no more lines than are always drawn. */
+const goneAhead = 35;
+const leastRow = 44;
 const newestOf = (state: State) => state.days[state.days.length - 1].n;
 /** The diary as if it ended on `last`. */
 const endedOn = (state: State, last: number): State =>
@@ -84,12 +87,16 @@ const heldTo = (state: State, front: { newest: number; future: Edge } | null): S
   !front || newestOf(state) < front.newest ? state : { ...state, days: state.days.filter((d) => d.n <= front.newest), future: front.future };
 
 /** `old`: how it was before, to see the numbers catch it. */
-function List({ record, mondays, old, pad }: { record: Record; mondays: boolean; old: boolean; pad: number }) {
+function List({ record, mondays, old, pad, to, tell }: {
+  record: Record; mondays: boolean; old: boolean; pad: number; to: { n: number } | null; tell: (middle: string) => void;
+}) {
   const state = useSyncExternalStore(record.subscribe, record.get, record.get);
   const list = useRef<FlatList<Line>>(null);
-  const [rows, room, heldProps, settling] = useHeldRow(list);
+  /** The coming day that was gone to, until it is reached. */
+  const [goal, setGoal] = useState<number | null>(null);
+  const [rows, room, heldProps, settling] = useHeldRow(list, !old && goal !== null);
   const [moving, setMoving] = useState(false);
-  const busy = moving || (!old && settling);
+  const busy = moving || (!old && settling && goal === null);
   const [last, setLast] = useState(old ? Infinity : monday + weeksAhead - 1);
   const front = useRef<{ newest: number; future: Edge } | null>(null);
   const shown = useMemo(() => endedOn(state, last), [state, last]);
@@ -107,6 +114,31 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
     setLast((was) => Math.max(was, next));
     if (state.future === 'more' && newestOf(state) < next) record.later();
   }, [near, busy, shown, state, record, rows, old]);
+
+  useEffect(() => {
+    if (!to) return;
+    const next = to.n + (old ? 2 * weeksAhead : goneAhead);
+    placed.current = true;
+    setGoal(to.n);
+    setLast((was) => Math.max(was, next));
+    if (state.future === 'more' && newestOf(state) < next) record.later();
+  }, [to]);
+  // Reached once it can stand at the top with the screen full below it, or the diary ends.
+  useLayoutEffect(() => {
+    if (goal === null) return;
+    const index = lines.findIndex((line) => (line.dates as number[]).some((n) => n <= goal));
+    if (old) {
+      if (newestOf(held) < goal && newestOf(held) < newestOf(state)) return;
+      setGoal(null);
+      return list.current?.scrollToIndex({ index, viewPosition: 1, animated: false });
+    }
+    const fills = lines.filter((line) => line.kind === 'day' && line.day.n >= goal).length * leastRow >= rows.at.view;
+    if (!fills && newestOf(held) < newestOf(shown)) return;
+    const top = rows.topOf(lines[index].key);
+    if (top === null) list.current?.scrollToIndex({ index, viewPosition: 1, animated: false });
+    else rows.put(top);
+    if (fills || held.future === 'end') setGoal(null);
+  }, [goal, lines, held, shown, state, rows, old]);
 
   const stopping = useRef<ReturnType<typeof setTimeout> | null>(null);
   const still = (after: number) => {
@@ -134,8 +166,9 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
   useEffect(() => () => { if (leaving.current) clearTimeout(leaving.current); }, []);
   const tap = useCallback(({ n }: Day) => {
     const was = now.current.open;
-    rows.hold(was && was > n ? [String(n), String(was)] : [String(n)]);
+    rows.hold((was && was > n ? [n, was] : [n]).map(dateOf));
     ruler?.mark(n);
+    setGoal(null);
     seeOpen(true);
     setOpen(was === n ? null : n);
   }, [rows, seeOpen]);
@@ -145,7 +178,7 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
   const placed = useRef(false);
   useLayoutEffect(() => {
     if (placed.current) return;
-    const row = rows.boxOf(String(middle))?.getBoundingClientRect();
+    const row = rows.boxOf(dateOf(middle))?.getBoundingClientRect();
     const box = (frame.current as unknown as Box | null)?.getBoundingClientRect();
     if (!row || !box?.height) return;
     placed.current = true;
@@ -159,6 +192,8 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
   look.current = (seen) => {
     if (seen.length) seeOpen(seen.some((line) => now.current.open !== null && (line.dates as number[]).includes(now.current.open)));
     if (seen.some((line) => line.key === lines[0]?.key)) setNear(true);
+    const days = seen.filter((line) => line.dates.length);
+    if (days.length) tell(String(days[Math.floor(days.length / 2)].dates[0]));
   };
   const onSeen = useRef(({ viewableItems }: { viewableItems: { item: Line }[] }) => look.current(viewableItems.map((v) => v.item))).current;
   return (
@@ -170,8 +205,8 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
         inverted
         keyExtractor={(line) => line.key}
         renderItem={({ item }) =>
-          item.kind === 'day' ? <Row day={item.day} marked={false} open={open === item.day.n} tap={tap} box={rows.refOf(String(item.day.n))} />
-          : <View testID={item.kind === 'rest' ? 'row-' + item.day.n : undefined} style={{ paddingHorizontal: 16, paddingVertical: 4 }}><Text style={s.small}>{item.text}</Text></View>}
+          item.kind === 'day' ? <Row day={item.day} marked={false} open={open === item.day.n} tap={tap} box={rows.refOf(item.key)} />
+          : <View ref={rows.refOf(item.key)} collapsable={false} testID={item.kind === 'rest' ? 'row-' + item.day.n : undefined} style={{ paddingHorizontal: 16, paddingVertical: 4 }}><Text style={s.small}>{item.text}</Text></View>}
         initialNumToRender={old ? 36 : 40}
         contentOffset={heldProps.contentOffset}
         maintainVisibleContentPosition={old && heldProps.maintainVisibleContentPosition ? { minIndexForVisible: 0 } : heldProps.maintainVisibleContentPosition}
@@ -182,7 +217,7 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
           rows.scrolled(y);
           if (y < rows.at.view) setNear(true);
         }}
-        onScrollBeginDrag={() => { placed.current = !old || placed.current; still(-1); setMoving(true); }}
+        onScrollBeginDrag={() => { setGoal(null); placed.current = !old || placed.current; still(-1); setMoving(true); }}
         onScrollEndDrag={() => still(120)}
         onMomentumScrollBegin={() => { still(-1); setMoving(true); }}
         onMomentumScrollEnd={() => still(0)}
@@ -196,34 +231,38 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
 }
 
 const plans = [42, 56, 70, 91, 133, 182];
+const places = [14, 42, 70, 98, 126, 168];
 export function Ahead() {
   const { top, bottom } = useSafeAreaInsets();
-  const [to, setTo] = useState(91);
+  const [plan, setPlan] = useState(91);
   const [mondays, setMondays] = useState(false);
   const [old, setOld] = useState(false);
   const [slow, setSlow] = useState(false);
   const [book, setBook] = useState(0);
   const [opened, setOpened] = useState(true);
+  const [to, go] = useState<{ n: number } | null>(null);
+  const [shows, tell] = useState('');
   useState(() => ruler?.mark(-1));
-  const record = useMemo(() => new Record(middle + to), [to, mondays, old, book]);
+  const record = useMemo(() => new Record(middle + plan), [plan, mondays, old, book]);
   record.wait = slow ? 1500 : 300;
   const { days, past, future } = useSyncExternalStore(record.subscribe, record.get, record.get);
   // A new plan starts closed, with nothing read yet.
-  const fresh = (change: () => void) => () => { change(); setOpened(false); setBook((n) => n + 1); };
+  const fresh = (change: () => void) => () => { change(); go(null); setOpened(false); setBook((n) => n + 1); };
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ paddingTop: top + 8, paddingHorizontal: 16, paddingBottom: 8, gap: 8 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {plans.map((n) => <Button key={n} id={'plan-' + n} on={n === to} onPress={fresh(() => setTo(n))} />)}
+          {plans.map((n) => <Button key={n} id={'plan-' + n} on={n === plan} onPress={fresh(() => setPlan(n))} />)}
           <Button id="mondays" on={mondays} onPress={fresh(() => setMondays(!mondays))} />
           <Button id="old" on={old} onPress={fresh(() => setOld(!old))} />
           <Button id="slow" on={slow} onPress={() => setSlow(!slow)} />
-          <Button id="opened" on={opened} onPress={() => { if (!opened) ruler?.mark(-1); setOpened(!opened); }} />
+          <Button id="opened" on={opened} onPress={() => { if (!opened) ruler?.mark(-1); go(null); setOpened(!opened); }} />
+          {places.map((n) => <Button key={n} id={'go-' + n} on={to?.n === middle + n} onPress={() => go({ n: middle + n })} />)}
         </View>
-        <Text style={s.small} testID="report">{`Report: planned ${to} days ahead${mondays ? ', Mondays off' : ''}${old ? ', old' : ''}, ${days.length} days, earlier ${past}, later ${future}`}</Text>
+        <Text style={s.small} testID="report">{`Report: planned ${plan} days ahead${mondays ? ', Mondays off' : ''}${old ? ', old' : ''}, ${days.length} days, earlier ${past}, later ${future}, middle ${shows}`}</Text>
       </View>
       <View style={s.rule} />
-      {opened ? <List key={String(book)} record={record} mondays={mondays} old={old} pad={bottom} /> : <View style={{ flex: 1 }} />}
+      {opened ? <List key={String(book)} record={record} mondays={mondays} old={old} pad={bottom} to={to} tell={tell} /> : <View style={{ flex: 1 }} />}
     </View>
   );
 }

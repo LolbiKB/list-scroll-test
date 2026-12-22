@@ -283,6 +283,33 @@ final class ScrollTests: XCTestCase {
     sleep(2)
     openSome("newest")
   }
+  /// Goes to a coming day, which must then stand at the top: forward, back, far, and as soon as the list opens.
+  private func go(_ n: Int, _ how: String) {
+    press("go-\(n)")
+    sleep(4)
+    let first = listed().filter { $0.frame.maxY > box.minY + 2 }.min { $0.frame.minY < $1.frame.minY }
+    let end = listed().filter { $0.frame.minY < box.maxY }.max { $0.frame.minY < $1.frame.minY }
+    let day = 2547 + n, at = first.map { Int(($0.frame.minY - box.minY).rounded()) } ?? -999
+    say("\(first?.id == "row-\(day)" && abs(at) <= 1 ? "THERE" : "ELSEWHERE") \(how) \(day): \(first?.id ?? "none") at \(at), down to \(end?.id ?? "none")")
+  }
+  func testGoAhead() {
+    for off in [false, true] {
+      if off { press("mondays") }
+      for order in [[14, 42, 70, 98, 126, 168], [126, 98, 70, 42, 14], [98, 14, 126, 42]] {
+        press("plan-182")
+        press("opened")
+        sleep(2)
+        for n in order { go(n, off ? "off" : "on") }
+        press("opened")
+      }
+      for n in [42, 70, 98] {
+        press("plan-182")
+        press("opened")
+        go(n, "at once")
+        press("opened")
+      }
+    }
+  }
   func testOpenFirst() {
     for _ in 0..<60 where !report.contains("earlier end") { back(2, XCUIGestureVelocity(3000)) }
     back(6, XCUIGestureVelocity(3000))
