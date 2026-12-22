@@ -1,0 +1,13 @@
+== 1-held-testOpenNewest
+TEST FAILED
+/Users/runner/work/list-scroll-test/list-scroll-test/driver/ScrollTests.swift:158: error: -[ScrollTests.ScrollTests testOpenNewest] : failed - too few rows
+SAW the hand is the home screen
+== 2-held-testOpenMiddle
+TEST FAILED
+/Users/runner/work/list-scroll-test/list-scroll-test/driver/ScrollTests.swift:158: error: -[ScrollTests.ScrollTests testOpenMiddle] : failed - too few rows
+SAW the hand is the home screen
+== 3-held-testOpenFirst
+SAW the hand is the home screen
+SAW first: opened row-1325. Report: upside down, 1244 days, earlier end
+SAW first: done. Report: upside down, 1244 days, earlier end
+SAW first day row-1321. Report: upside down, 1244 days, earlier end
