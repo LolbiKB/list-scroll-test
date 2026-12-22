@@ -7,7 +7,7 @@ export type HeldList = {
   getScrollResponder(): unknown;
 };
 type Measured = [Box, number][];
-/** Everything the list scrolls, as it is now. The list's own report of it comes a moment later. */
+/** Everything the list scrolls, as tall as it is now. The list's own report of it comes a moment later. */
 const innerOf = (list: HeldList | null) =>
   (list?.getScrollResponder() as { getInnerViewRef?(): Box | null } | null)?.getInnerViewRef?.()?.getBoundingClientRect() ?? null;
 const contentOf = (list: HeldList | null) => innerOf(list)?.height ?? 0;
@@ -36,11 +36,8 @@ const surelyDrawn = 500;
  * place also goes with the layout, as `contentOffset`. `maintainVisibleContentPosition` would move the list from there,
  * so it waits until the list says it has arrived, and no row may join until iOS holds the place again (the last of what
  * this returns).
- *
- * `roaming`: the list is on its way to a line, and is put there again whenever rows join. iOS holds nothing meanwhile. Were it
- * told to, React Native would wait for a scroll before it says which rows show, and the new place may be the same offset.
  */
-export function useHeldRow(list: RefObject<HeldList | null>, roaming = false) {
+export function useHeldRow(list: RefObject<HeldList | null>) {
   /** Where the list is and how tall it is. Its onScroll and onLayout keep these. */
   const at = useRef({ offset: 0, view: 0 }).current;
   const rows = useRef(new Map<string, { box: Box | null; ref: (box: Box | null) => void }>()).current;
@@ -78,8 +75,7 @@ export function useHeldRow(list: RefObject<HeldList | null>, roaming = false) {
     return () => clearTimeout(late);
   }, [place]);
 
-  // It holds its place again from here on, and rows wait for that as they do after a move.
-  useLayoutEffect(() => (roaming ? () => pass('free', 'holding') : undefined), [roaming]);
+  const within = (to: number) => Math.max(0, Math.min(to, contentOf(list.current) - at.view));
 
   const tools = useRef({
     at,
@@ -99,11 +95,13 @@ export function useHeldRow(list: RefObject<HeldList | null>, roaming = false) {
     },
     /** Puts the list somewhere, as near to it as its rows allow. */
     put: (_offset: number) => {},
-    /** Where to put the list so that this row stands at the top. Null when the row is not drawn. */
+    /**
+     * The offset that has this row at the top, or as near to it as the rows allow. Null when it is not drawn. It is measured, so
+     * it is right for rows that have only just joined, whose heights the list has not heard of yet.
+     */
     topOf(key: string) {
-      const row = rows.get(key)?.box?.getBoundingClientRect();
-      const inner = innerOf(list.current);
-      return row && inner ? inner.top + inner.height - row.top - at.view : null;
+      const row = rows.get(key)?.box?.getBoundingClientRect(), inner = innerOf(list.current);
+      return row && inner ? within(inner.top + inner.height - row.top - at.view) : null;
     },
     /** Call when the list says where it is. */
     scrolled: (_offset: number) => {},
@@ -114,10 +112,7 @@ export function useHeldRow(list: RefObject<HeldList | null>, roaming = false) {
     at.offset = to;
     if (going && Math.abs(to - offset!) < 1) arrived();
   };
-  tools.put = (to) => {
-    const box = Math.max(0, contentOf(list.current) - at.view);
-    put({ newest, past }, Math.max(0, Math.min(to, box)));
-  };
+  tools.put = (to) => put({ newest, past }, within(to));
   tools.trim = () => {
     const next = {
       newest: at.offset >= newest ? 0 : newest,
@@ -127,7 +122,7 @@ export function useHeldRow(list: RefObject<HeldList | null>, roaming = false) {
   };
   const props = useMemo(() => ({
     contentOffset: offset === undefined ? undefined : { x: 0, y: offset },
-    maintainVisibleContentPosition: going || roaming ? undefined : { minIndexForVisible: firstHeld },
-  }), [offset, going, roaming]);
+    maintainVisibleContentPosition: going ? undefined : { minIndexForVisible: firstHeld },
+  }), [offset, going]);
   return [tools, { newest, past }, props, stage !== 'free'] as const;
 }

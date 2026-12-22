@@ -289,8 +289,12 @@ final class ScrollTests: XCTestCase {
     sleep(4)
     let first = listed().filter { $0.frame.maxY > box.minY + 2 }.min { $0.frame.minY < $1.frame.minY }
     let end = listed().filter { $0.frame.minY < box.maxY }.max { $0.frame.minY < $1.frame.minY }
+    let number = { (id: String?) in Int((id ?? "").split(separator: "-").last ?? "") ?? 0 }
+    // What the list last said is in its middle: it must be on the screen, or a title made from it is wrong.
+    let middle = Int(report.components(separatedBy: "middle ").last ?? "") ?? 0
+    let told = middle >= number(first?.id) && middle <= number(end?.id)
     let day = 2547 + n, at = first.map { Int(($0.frame.minY - box.minY).rounded()) } ?? -999
-    say("\(first?.id == "row-\(day)" && abs(at) <= 1 ? "THERE" : "ELSEWHERE") \(how) \(day): \(first?.id ?? "none") at \(at), down to \(end?.id ?? "none")")
+    say("\(first?.id == "row-\(day)" && abs(at) <= 1 ? "THERE" : "ELSEWHERE")\(told ? "" : " MISTOLD") \(how) \(day): \(first?.id ?? "none") at \(at), down to \(end?.id ?? "none")")
   }
   func testGoAhead() {
     for off in [false, true] {

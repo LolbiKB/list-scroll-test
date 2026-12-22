@@ -94,9 +94,9 @@ function List({ record, mondays, old, pad, to, tell }: {
   const list = useRef<FlatList<Line>>(null);
   /** The coming day that was gone to, until it is reached. */
   const [goal, setGoal] = useState<number | null>(null);
-  const [rows, room, heldProps, settling] = useHeldRow(list, !old && goal !== null);
+  const [rows, room, heldProps, settling] = useHeldRow(list);
   const [moving, setMoving] = useState(false);
-  const busy = moving || (!old && settling && goal === null);
+  const busy = moving || (!old && settling);
   const [last, setLast] = useState(old ? Infinity : monday + weeksAhead - 1);
   const front = useRef<{ newest: number; future: Edge } | null>(null);
   const shown = useMemo(() => endedOn(state, last), [state, last]);
@@ -124,7 +124,7 @@ function List({ record, mondays, old, pad, to, tell }: {
     if (state.future === 'more' && newestOf(state) < next) record.later();
   }, [to]);
   // Reached once it can stand at the top with the screen full below it, or the diary ends.
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (goal === null) return;
     const index = lines.findIndex((line) => (line.dates as number[]).some((n) => n <= goal));
     if (old) {
@@ -136,7 +136,7 @@ function List({ record, mondays, old, pad, to, tell }: {
     if (!fills && newestOf(held) < newestOf(shown)) return;
     const top = rows.topOf(lines[index].key);
     if (top === null) list.current?.scrollToIndex({ index, viewPosition: 1, animated: false });
-    else rows.put(top);
+    else list.current?.scrollToOffset({ offset: top, animated: false });
     if (fills || held.future === 'end') setGoal(null);
   }, [goal, lines, held, shown, state, rows, old]);
 
@@ -221,6 +221,10 @@ function List({ record, mondays, old, pad, to, tell }: {
         onScrollEndDrag={() => still(120)}
         onMomentumScrollBegin={() => { still(-1); setMoving(true); }}
         onMomentumScrollEnd={() => still(0)}
+        onScrollToIndexFailed={({ index, averageItemLength }) => {
+          list.current?.scrollToOffset({ offset: averageItemLength * index, animated: false });
+          setTimeout(() => list.current?.scrollToIndex({ index, viewPosition: 1, animated: false }), 50);
+        }}
         onViewableItemsChanged={onSeen}
         onEndReached={() => record.earlier()}
         onEndReachedThreshold={1}
