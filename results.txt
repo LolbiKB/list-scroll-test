@@ -1,0 +1,4 @@
+== 1-flip-testRest
+SAW the hand is the home screen
+SAW at rest: row-2388 before 304.6666539510097, after 304.6666539510097. Report: upside down, 235 days, earlier more
+== 2-flip-testQuickFlicks
