@@ -175,12 +175,12 @@ final class ScrollTests: XCTestCase {
   /// A row opens and closes, then one above it and one below it open in its place. The numbers say if the tapped one stayed.
   private func openSome(_ place: String) {
     let seen = rows().filter { $0.frame.height > 50 }
-    guard seen.count > 6 else { return XCTFail("too few rows") }
-    tap(seen[4])
-    say("\(place): opened \(seen[4].id)")
-    tap(seen[4])
-    tap(seen[4])
-    tap(seen[2])
+    guard seen.count > 4 else { return XCTFail("\(seen.count) rows") }
+    tap(seen[3])
+    say("\(place): opened \(seen[3].id)")
+    tap(seen[3])
+    tap(seen[3])
+    tap(seen[1])
     let now = rows().filter { $0.frame.height > 50 }
     tap(now[min(3, now.count - 1)])
     tap(now[min(3, now.count - 1)])
@@ -193,6 +193,10 @@ final class ScrollTests: XCTestCase {
     let last = rows().last { $0.frame.height > 50 && $0.frame.minY < box.maxY - 40 }!
     tap(last)
     tap(last)
+    back(2)
+    for _ in 0..<4 { drag(from: 0.9, to: 0.25, .fast) }
+    sleep(2)
+    say("back at the last day")
   }
   func testOpenMiddle() {
     back(3)
@@ -211,6 +215,11 @@ final class ScrollTests: XCTestCase {
     tap(first)
     tap(first)
     say("first day \(first.id)")
+    // The room that held it is gone once the list has moved on, and taking it back moves nothing.
+    for _ in 0..<2 { drag(from: 0.8, to: 0.3, .fast) }
+    back(4)
+    sleep(2)
+    say("back at the first day")
   }
   func testStatusBar() {
     for _ in 0..<3 { drag(from: 0.25, to: 0.9, .slow) }
