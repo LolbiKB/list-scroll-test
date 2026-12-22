@@ -94,6 +94,7 @@ function Screen() {
           <Button id="grow-newer" onPress={() => pages.grow('newer')} />
           <Button id="grow-older" onPress={() => pages.grow('older')} />
           <Button id="grow-in-glide" onPress={() => void (pages.growOn = 'glide')} />
+          <Button id="grow-by-finger" onPress={() => void (pages.growOn = 'finger')} />
         </View>
         <Text style={s.small} testID="report">{`Report: ${flip ? 'upside down' : 'usual way up'}${hold ? '' : ', hold off'}, ${days.length} days, earlier ${edge}`}</Text>
         <View style={{ height: 16 }}>{marked && <Code n={countCode + days.length} />}</View>

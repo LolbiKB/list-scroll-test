@@ -37,14 +37,19 @@ final class ScrollTests: XCTestCase {
     shot.lifetime = .keepAlways
     add(shot)
   }
-  private func listed() -> [XCUIElement] {
-    list.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'row-'")).allElementsBoundByIndex
+  /// Every row in the order assistive technology gets them. One read of the list: asking row by row takes minutes.
+  private func listed() -> [(id: String, frame: CGRect)] {
+    var next: [XCUIElementSnapshot] = (try? list.snapshot()).map { [$0] } ?? [], out: [(id: String, frame: CGRect)] = []
+    while let one = next.popLast() {
+      if one.identifier.hasPrefix("row-") { out.append((one.identifier, one.frame)) } else { next += one.children.reversed() }
+    }
+    return out
   }
   /// The rows wholly below the list's top edge, top to bottom.
-  private func rows() -> [XCUIElement] {
+  private func rows() -> [(id: String, frame: CGRect)] {
     listed().filter { $0.frame.minY > box.minY + 4 && $0.frame.minY < box.maxY }.sorted { $0.frame.minY < $1.frame.minY }
   }
-  private var top: String { rows().first?.identifier ?? "none" }
+  private var top: String { rows().first?.id ?? "none" }
   private func drag(from: CGFloat, to: CGFloat, _ speed: XCUIGestureVelocity, hold: TimeInterval = 0) {
     let at = { (y: CGFloat) in
       self.hand.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: self.box.midX, dy: self.box.minY + self.box.height * y))
@@ -75,11 +80,9 @@ final class ScrollTests: XCTestCase {
     press("slow")
     for _ in 0..<12 where !report.contains("earlier reading") { back(1) }
     XCTAssert(report.contains("earlier reading"), "no page on its way")
-    let row = rows()[0]
-    let id = row.identifier
-    let before = row.frame.minY
+    let (id, before) = (rows()[0].id, rows()[0].frame.minY)
     sleep(5)
-    say("at rest: \(id) before \(before), after \(find(id).frame.minY)")
+    say("at rest: \(id) before \(before), after \(listed().first { $0.id == id }?.frame.minY ?? -1)")
   }
   /// Pages are refused, the days stay, and asking again brings them.
   func testRefused() {
@@ -111,12 +114,12 @@ final class ScrollTests: XCTestCase {
     for _ in 0..<14 { drag(from: 0.9, to: 0.25, .fast) }
     drag(from: 0.8, to: 0.3, .default, hold: 2)
     sleep(2)
-    say("last rows \(rows().suffix(2).map(\.identifier))")
+    say("last rows \(rows().suffix(2).map(\.id))")
     back(4)
     sleep(2)
     say("back, first row \(top)")
   }
-  /// Newer days, out of sight below, grow while the list rests, then while it glides.
+  /// Newer days, out of sight below, grow while the list rests, glides, and is under the finger.
   func testNewerGrow() {
     back(4)
     sleep(2)
@@ -127,8 +130,12 @@ final class ScrollTests: XCTestCase {
       press("grow-in-glide")
       back(2)
     }
+    for _ in 0..<3 {
+      press("grow-by-finger")
+      drag(from: 0.3, to: 0.8, .slow)
+    }
     sleep(2)
-    say("newer days grew in a glide")
+    say("newer days grew in a glide and under the finger")
   }
   /// Earlier days, out of sight above, grow while the list rests.
   func testOlderGrow() {
@@ -150,8 +157,8 @@ final class ScrollTests: XCTestCase {
   }
   /// The order the rows are given to assistive technology against their order on the screen.
   func testReadingOrder() {
-    let all = listed().map(\.identifier)
-    let shown = rows().map(\.identifier)
+    let all = listed().map(\.id)
+    let shown = rows().map(\.id)
     let order = all.filter(shown.contains)
     say("reading order \(order == shown ? "as on the screen" : order == shown.reversed() ? "REVERSED" : "MIXED") \(order)")
   }

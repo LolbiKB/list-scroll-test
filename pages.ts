@@ -59,7 +59,7 @@ export class Pages {
     this.set({ edge: 'more' });
     this.earlier();
   }
-  /** Set to grow the newest days at the next glide. */
+  /** Set to grow the newest days at the next glide or drag. */
   growOn: Speed | null = null;
   /** Ten days change height: the newest ten up to the middle day, or the earliest ten held. */
   grow(side: 'newer' | 'older') {
