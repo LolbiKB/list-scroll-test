@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "8C0AE941-CBCD-46B7-826D-6945371533FC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "back at the last day_0_26D4EEE7-83EF-45C4-82F9-91707544419B.png",
+        "timestamp" : 1797930927.79
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "AF1CB11C-7D3D-4386-9A51-462CC809D2F9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "newest done_0_2FB1E2CF-67F8-4E3C-95A1-72AB23B257F6.png",
+        "timestamp" : 1797930906.481
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "1285D740-A7ED-4DA8-84E0-594A03913AB6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "newest opened row-2562_0_E1541AB3-EC91-4044-96EC-EE4D4F60C7A3.png",
+        "timestamp" : 1797930893.375
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testOpenNewest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testOpenNewest"
+  }
+]
