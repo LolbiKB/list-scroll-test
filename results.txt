@@ -1,0 +1,6 @@
+== 1-glide-testFlicks
+SAW the hand is the home screen
+SAW flicks. Report: upside down, 403 days, earlier more
+== 2-quick-testQuickFlicks
+SAW the hand is the home screen
+SAW quick flicks. Report: upside down, 235 days, earlier more
