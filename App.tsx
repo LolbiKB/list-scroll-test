@@ -2,8 +2,11 @@
 // usual way up and upside down (`inverted`). Every row, and the header, carries a number a recording can be read by.
 import React, { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { requireOptionalNativeModule } from 'expo';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Pages, type Day, type Speed } from './pages';
+
+requireOptionalNativeModule('Ruler')?.start();
 
 /** 16 cells: dark, light, 12 bits, odd parity, dark. */
 function cellsOf(n: number) {
@@ -26,7 +29,7 @@ const Row = memo(function Row({ day, marked }: { day: Day; marked: boolean }) {
   const lines = (kind === 'tall' ? 2 : 0) + extra;
   const thin = kind === 'thin';
   return (
-    <View testID={'row-' + date} style={s.row}>
+    <View testID={'row-' + n} style={s.row}>
       <View style={{ paddingVertical: thin ? 4 : 12, gap: 8 }}>
         <Text style={thin ? s.small : s.text}>{`${date} ${thin ? 'Rest day' : words[n % words.length]}`}</Text>
         {!thin && (
@@ -82,14 +85,15 @@ function Screen() {
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ paddingTop: top + 8, paddingHorizontal: 16, paddingBottom: 8, gap: 8 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {(['quick', 'slow', 'offline'] as const).map((a) => (
+          {(['quick', 'slow', 'offline', 'glide', 'finger', 'bounce'] as const).map((a) => (
             <Button key={a} id={a} on={a === speed} onPress={() => setSpeed(a)} />
           ))}
           <Button id="retry" onPress={() => pages.retry()} />
           <Button id="flip" on={flip} onPress={() => setFlip(!flip)} />
           <Button id="hold-off" on={!hold} onPress={() => setHold(!hold)} />
-          <Button id="grow-newer" onPress={() => pages.growSoon('newer')} />
-          <Button id="grow-older" onPress={() => pages.growSoon('older')} />
+          <Button id="grow-newer" onPress={() => pages.grow('newer')} />
+          <Button id="grow-older" onPress={() => pages.grow('older')} />
+          <Button id="grow-in-glide" onPress={() => void (pages.growOn = 'glide')} />
         </View>
         <Text style={s.small} testID="report">{`Report: ${flip ? 'upside down' : 'usual way up'}${hold ? '' : ', hold off'}, ${days.length} days, earlier ${edge}`}</Text>
         <View style={{ height: 16 }}>{marked && <Code n={countCode + days.length} />}</View>
@@ -106,6 +110,13 @@ function Screen() {
         maintainVisibleContentPosition={hold ? { minIndexForVisible: 0 } : undefined}
         onLayout={(e) => void (heights.list = e.nativeEvent.layout.height)}
         onContentSizeChange={(_w, h) => void (heights.days = h)}
+        scrollEventThrottle={16}
+        onScrollBeginDrag={() => setTimeout(() => pages.now('finger'), 150)}
+        onMomentumScrollBegin={() => setTimeout(() => pages.now('glide'), 150)}
+        onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
+          const above = flip ? contentSize.height - layoutMeasurement.height - contentOffset.y : contentOffset.y;
+          if (above < -30) pages.now('bounce');
+        }}
         onStartReached={() => !flip && pages.earlier()}
         onStartReachedThreshold={1}
         onEndReached={() => flip && pages.earlier()}

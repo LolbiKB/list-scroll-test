@@ -1,10 +1,13 @@
-// Moves the list with a finger while it is recorded. It reports what it saw; the recording is what is judged.
+// Moves the list with a finger while the app writes down where every row is (modules/ruler). Those numbers are judged.
 import XCTest
 
 final class ScrollTests: XCTestCase {
   let app = XCUIApplication(bundleIdentifier: "com.example.listscrolltest")
   /// The list's place, read once: finding it before every flick takes a slow Mac over a second.
   private var box = CGRect.zero
+  /// What the finger's place is told against. Asked for through the app, every drag reads the whole list seven times,
+  /// ten seconds on a slow Mac; the home screen is the same size and has little to read.
+  private var hand = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
   override func setUp() {
     continueAfterFailure = false
@@ -13,6 +16,10 @@ final class ScrollTests: XCTestCase {
     for id in (ProcessInfo.processInfo.environment["PRESS"] ?? "").split(separator: ",") { press(String(id)) }
     sleep(2)
     box = list.frame
+    let before = top
+    drag(from: 0.4, to: 0.6, .slow)
+    if top == before { hand = app }
+    print("SAW the hand is \(hand === app ? "the app" : "the home screen")")
   }
 
   private var list: XCUIElement { find("list") }
@@ -40,24 +47,23 @@ final class ScrollTests: XCTestCase {
   private var top: String { rows().first?.identifier ?? "none" }
   private func drag(from: CGFloat, to: CGFloat, _ speed: XCUIGestureVelocity, hold: TimeInterval = 0) {
     let at = { (y: CGFloat) in
-      self.app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: self.box.midX, dy: self.box.minY + self.box.height * y))
+      self.hand.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: self.box.midX, dy: self.box.minY + self.box.height * y))
     }
     at(from).press(forDuration: 0.02, thenDragTo: at(to), withVelocity: speed, thenHoldForDuration: hold)
   }
   private func back(_ times: Int, _ speed: XCUIGestureVelocity = .fast) { for _ in 0..<times { drag(from: 0.25, to: 0.9, speed) } }
 
-  /// Slow pages land in glides, under the finger and at the top.
-  func testSlowFlicks() {
-    press("slow")
-    for n in 0..<24 { back(1, n % 3 == 2 ? XCUIGestureVelocity(3000) : .fast) }
-    sleep(4)
-    say("slow flicks")
-  }
-  func testSlowFinger() {
-    press("slow")
-    for _ in 0..<14 { drag(from: 0.3, to: 0.7, .slow) }
-    sleep(4)
-    say("slow finger")
+  /// Flicks, hard flicks and slow drags in turn. The buttons say when a page lands: in a glide, under the finger, past the top.
+  func testFlicks() {
+    for n in 0..<24 {
+      switch n % 3 {
+      case 0: back(1)
+      case 1: back(1, XCUIGestureVelocity(3000))
+      default: drag(from: 0.3, to: 0.8, .slow)
+      }
+    }
+    sleep(2)
+    say("flicks")
   }
   func testQuickFlicks() {
     back(14)
@@ -88,14 +94,15 @@ final class ScrollTests: XCTestCase {
     back(3)
     sleep(2)
   }
-  /// Pulled past the first day and held there while a slow page lands, then let go.
+  /// Pulled past the first day and held there while a page lands, then let go. The page lands once
+  /// the list is 30 points past its top.
   func testPullPastTheTop() {
     press("offline")
     back(9, XCUIGestureVelocity(3000))
     let first = top
-    press("slow")
+    press("bounce")
     press("retry")
-    drag(from: 0.2, to: 0.8, .default, hold: 5)
+    drag(from: 0.2, to: 0.8, .slow, hold: 3)
     sleep(2)
     say("pulled: first row \(first), then \(top)")
   }
@@ -116,8 +123,10 @@ final class ScrollTests: XCTestCase {
     press("grow-newer")
     sleep(5)
     say("newer days grew at rest")
-    press("grow-newer")
-    back(6)
+    for _ in 0..<4 {
+      press("grow-in-glide")
+      back(2)
+    }
     sleep(2)
     say("newer days grew in a glide")
   }

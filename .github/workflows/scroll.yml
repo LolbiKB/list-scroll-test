@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       plan:
-        description: 'One Mac per entry; each holds name:buttons:test items'
+        description: 'One Mac per entry; each holds name:buttons:test[:film] items'
         required: true
 concurrency: { group: scroll }
 permissions: { contents: read }
@@ -17,7 +17,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: products
-          key: products-${{ hashFiles('*.ts', '*.tsx', '*.js', 'app.json', 'package-lock.json', 'driver/*.swift', 'driver/project.yml') }}
+          key: products-${{ hashFiles('*.ts', '*.tsx', '*.js', 'app.json', 'modules/**', 'package-lock.json', 'driver/*.swift', 'driver/project.yml') }}
       - name: Driver
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
@@ -74,7 +74,7 @@ jobs:
         run: |
           mkdir -p out && (xcodebuild -version; xcrun simctl list devices booted) > out/versions.txt
           driver/run.sh out "$SIM" "$(ls "$PWD"/products/driver/*.xctestrun)" $ITEMS
-      - name: Hand back the recordings
+      - name: Hand back the numbers
         if: always()
         env: { TOKEN: "${{ github.token }}", JOB: "${{ strategy.job-index }}" }
         run: |
@@ -85,5 +85,5 @@ jobs:
           for f in $(find . -name '*.log' -size +2M); do tail -c 400000 "$f" > "$f.end" && rm "$f"; done
           for f in $(find . -name '*.mov' -size +90M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
           git init -q -b "results/$GITHUB_RUN_ID-$JOB" && git add . \
-            && git -c user.name=scroll-test -c user.email=noreply@github.com commit -q -m "Recordings of run $GITHUB_RUN_ID"
+            && git -c user.name=scroll-test -c user.email=noreply@github.com commit -q -m "Numbers of run $GITHUB_RUN_ID"
           git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD
