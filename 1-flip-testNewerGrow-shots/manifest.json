@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "0D91D7C0-F3E1-4662-907A-727EC58197C8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "newer days grew in a glide_0_A400A84B-32E9-457B-8FE9-AAD7B2378F01.png",
+        "timestamp" : 1797918292.958
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "ECBF04BC-DD1F-4F9F-8632-E3F0BF1B3DB5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "newer days grew at rest_0_2B1D36A0-E325-4BEB-9A5F-930E7BABDFFF.png",
+        "timestamp" : 1797918202.655
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testNewerGrow()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testNewerGrow"
+  }
+]

@@ -1,0 +1,12 @@
+== 1-flip-testNewerGrow
+SAW newer days grew at rest. Report: upside down, 179 days, earlier more
+SAW newer days grew in a glide. Report: upside down, 235 days, earlier more
+== 2-flip-testOlderGrow
+SAW earlier days grew at rest. Report: upside down, 123 days, earlier more
+== 3-flip-testStatusBar
+SAW status bar: first row row-2026-10-09, then row-2026-12-31. Report: upside down, 123 days, earlier more
+== 4-flip-testReadingOrder
+SAW reading order as on the screen ["row-2026-11-10", "row-2026-11-11", "row-2026-11-12", "row-2026-11-13", "row-2026-11-14", "row-2026-11-15", "row-2026-11-16", "row-2026-11-17", "row-2026-11-18", "row-2026-11-19", "row-2026-11-20"]. Report: upside down, 123 days, earlier more
+== 5-nohold-testNewerGrow
+SAW newer days grew at rest. Report: upside down, hold off, 179 days, earlier more
+SAW newer days grew in a glide. Report: upside down, hold off, 179 days, earlier more
