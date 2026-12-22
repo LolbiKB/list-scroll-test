@@ -1,0 +1,5 @@
+== 1-flip-testSlowFinger
+SAW slow finger. Report: upside down, 179 days, earlier more
+== 2-flip-testQuickFlicks
+SAW quick flicks. Report: upside down, 291 days, earlier more
+== 3-flip-testRefused

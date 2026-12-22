@@ -1,0 +1,220 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testSlowFinger" -resultBundlePath out/1-flip-testSlowFinger.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/1-flip-testSlowFinger.xcresult
+
+2026-12-22 05:42:06.136 xcodebuild[2819:14417] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 05:42:12.102707+0000 ScrollTests-Runner[3232:15663] [Default] Running tests...
+objc[3232]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cXnMVF/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105fb8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cXnMVF/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102fc8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 05:42:22.300.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 05:42:22.301.
+Test Suite 'ScrollTests' started at 2026-12-22 05:42:22.302.
+Test Case '-[ScrollTests.ScrollTests testSlowFinger]' started.
+    t =     0.05s Start Test at 2026-12-22 05:42:22.356
+    t =     0.16s Set Up
+    t =     0.17s     Open com.example.listscrolltest
+    t =     0.17s         Launch com.example.listscrolltest
+    t =     1.95s             Setting up automation session
+    t =     6.45s             Wait for com.example.listscrolltest to idle
+    t =     8.00s     Waiting 60.0s for "list" Any to exist
+    t =     9.05s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =     9.05s             Checking existence of `"list" Any`
+    t =     9.20s     Waiting 60.0s for "flip" Any to exist
+    t =    10.25s         Checking `Expect predicate `existsNoRetry == 1` for object "flip" Any`
+    t =    10.25s             Checking existence of `"flip" Any`
+    t =    10.28s     Tap "flip" Any
+    t =    10.28s         Wait for com.example.listscrolltest to idle
+    t =    10.28s         Find the "flip" Any
+    t =    10.30s         Check for interrupting elements affecting "flip" Button
+    t =    11.80s         Synthesize event
+    t =    12.34s         Wait for com.example.listscrolltest to idle
+    t =    14.35s     Find the "list" Any
+    t =    14.40s Waiting 60.0s for "slow" Any to exist
+    t =    15.45s     Checking `Expect predicate `existsNoRetry == 1` for object "slow" Any`
+    t =    15.45s         Checking existence of `"slow" Any`
+    t =    15.48s Tap "slow" Any
+    t =    15.48s     Wait for com.example.listscrolltest to idle
+    t =    15.49s     Find the "slow" Any
+    t =    15.51s     Check for interrupting elements affecting "slow" Button
+    t =    16.89s     Synthesize event
+    t =    17.20s     Wait for com.example.listscrolltest to idle
+    t =    17.20s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    17.20s     Wait for com.example.listscrolltest to idle
+    t =    17.21s     Find the Application 'com.example.listscrolltest'
+    t =    18.44s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    19.66s     Synthesize event
+    t =    19.66s         Find the Application 'com.example.listscrolltest'
+    t =    20.87s         Find the Application 'com.example.listscrolltest'
+    t =    21.98s         Find the Application 'com.example.listscrolltest'
+    t =    23.12s         Find the Application 'com.example.listscrolltest'
+    t =    24.24s         Find the Application 'com.example.listscrolltest'
+    t =    26.75s     Wait for com.example.listscrolltest to idle
+    t =    26.75s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    26.75s     Wait for com.example.listscrolltest to idle
+    t =    26.76s     Find the Application 'com.example.listscrolltest'
+    t =    27.91s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    29.13s     Synthesize event
+    t =    29.13s         Find the Application 'com.example.listscrolltest'
+    t =    30.41s         Find the Application 'com.example.listscrolltest'
+    t =    31.56s         Find the Application 'com.example.listscrolltest'
+    t =    32.82s         Find the Application 'com.example.listscrolltest'
+    t =    33.99s         Find the Application 'com.example.listscrolltest'
+    t =    36.47s     Wait for com.example.listscrolltest to idle
+    t =    36.48s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    36.48s     Wait for com.example.listscrolltest to idle
+    t =    36.48s     Find the Application 'com.example.listscrolltest'
+    t =    37.65s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    38.98s     Synthesize event
+    t =    38.99s         Find the Application 'com.example.listscrolltest'
+    t =    40.14s         Find the Application 'com.example.listscrolltest'
+    t =    41.27s         Find the Application 'com.example.listscrolltest'
+    t =    42.48s         Find the Application 'com.example.listscrolltest'
+    t =    43.66s         Find the Application 'com.example.listscrolltest'
+    t =    46.15s     Wait for com.example.listscrolltest to idle
+    t =    46.15s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    46.15s     Wait for com.example.listscrolltest to idle
+    t =    46.16s     Find the Application 'com.example.listscrolltest'
+    t =    47.31s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    48.57s     Synthesize event
+    t =    48.57s         Find the Application 'com.example.listscrolltest'
+    t =    49.80s         Find the Application 'com.example.listscrolltest'
+    t =    50.98s         Find the Application 'com.example.listscrolltest'
+    t =    52.15s         Find the Application 'com.example.listscrolltest'
+    t =    53.32s         Find the Application 'com.example.listscrolltest'
+    t =    55.85s     Wait for com.example.listscrolltest to idle
+    t =    55.86s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    55.86s     Wait for com.example.listscrolltest to idle
+    t =    55.86s     Find the Application 'com.example.listscrolltest'
+    t =    56.98s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    58.20s     Synthesize event
+    t =    58.20s         Find the Application 'com.example.listscrolltest'
+    t =    59.47s         Find the Application 'com.example.listscrolltest'
+    t =    60.66s         Find the Application 'com.example.listscrolltest'
+    t =    61.80s         Find the Application 'com.example.listscrolltest'
+    t =    63.02s         Find the Application 'com.example.listscrolltest'
+    t =    65.56s     Wait for com.example.listscrolltest to idle
+    t =    65.56s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    65.56s     Wait for com.example.listscrolltest to idle
+    t =    65.56s     Find the Application 'com.example.listscrolltest'
+    t =    67.11s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    68.64s     Synthesize event
+    t =    68.65s         Find the Application 'com.example.listscrolltest'
+    t =    70.16s         Find the Application 'com.example.listscrolltest'
+    t =    71.52s         Find the Application 'com.example.listscrolltest'
+    t =    72.78s         Find the Application 'com.example.listscrolltest'
+    t =    74.10s         Find the Application 'com.example.listscrolltest'
+    t =    76.77s     Wait for com.example.listscrolltest to idle
+    t =    76.77s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    76.77s     Wait for com.example.listscrolltest to idle
+    t =    76.77s     Find the Application 'com.example.listscrolltest'
+    t =    78.11s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    79.69s     Synthesize event
+    t =    79.70s         Find the Application 'com.example.listscrolltest'
+    t =    81.11s         Find the Application 'com.example.listscrolltest'
+    t =    82.52s         Find the Application 'com.example.listscrolltest'
+    t =    83.95s         Find the Application 'com.example.listscrolltest'
+    t =    85.17s         Find the Application 'com.example.listscrolltest'
+    t =    87.72s     Wait for com.example.listscrolltest to idle
+    t =    87.73s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    87.73s     Wait for com.example.listscrolltest to idle
+    t =    87.73s     Find the Application 'com.example.listscrolltest'
+    t =    88.98s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    90.25s     Synthesize event
+    t =    90.26s         Find the Application 'com.example.listscrolltest'
+    t =    91.33s         Find the Application 'com.example.listscrolltest'
+    t =    92.51s         Find the Application 'com.example.listscrolltest'
+    t =    93.57s         Find the Application 'com.example.listscrolltest'
+    t =    94.69s         Find the Application 'com.example.listscrolltest'
+    t =    97.15s     Wait for com.example.listscrolltest to idle
+    t =    97.16s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    97.16s     Wait for com.example.listscrolltest to idle
+    t =    97.17s     Find the Application 'com.example.listscrolltest'
+    t =    98.50s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    99.83s     Synthesize event
+    t =    99.83s         Find the Application 'com.example.listscrolltest'
+    t =   101.21s         Find the Application 'com.example.listscrolltest'
+    t =   102.54s         Find the Application 'com.example.listscrolltest'
+    t =   103.86s         Find the Application 'com.example.listscrolltest'
+    t =   105.03s         Find the Application 'com.example.listscrolltest'
+    t =   107.66s     Wait for com.example.listscrolltest to idle
+    t =   107.69s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   107.69s     Wait for com.example.listscrolltest to idle
+    t =   107.70s     Find the Application 'com.example.listscrolltest'
+    t =   108.95s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =   110.28s     Synthesize event
+    t =   110.29s         Find the Application 'com.example.listscrolltest'
+    t =   111.61s         Find the Application 'com.example.listscrolltest'
+    t =   112.87s         Find the Application 'com.example.listscrolltest'
+    t =   114.19s         Find the Application 'com.example.listscrolltest'
+    t =   115.60s         Find the Application 'com.example.listscrolltest'
+    t =   118.24s     Wait for com.example.listscrolltest to idle
+    t =   118.25s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   118.25s     Wait for com.example.listscrolltest to idle
+    t =   118.27s     Find the Application 'com.example.listscrolltest'
+    t =   119.71s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =   121.17s     Synthesize event
+    t =   121.18s         Find the Application 'com.example.listscrolltest'
+    t =   123.15s         Find the Application 'com.example.listscrolltest'
+    t =   125.03s         Find the Application 'com.example.listscrolltest'
+    t =   126.95s         Find the Application 'com.example.listscrolltest'
+    t =   128.72s         Find the Application 'com.example.listscrolltest'
+    t =   131.90s     Wait for com.example.listscrolltest to idle
+    t =   131.91s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   131.91s     Wait for com.example.listscrolltest to idle
+    t =   131.91s     Find the Application 'com.example.listscrolltest'
+    t =   133.93s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =   136.14s     Synthesize event
+    t =   136.15s         Find the Application 'com.example.listscrolltest'
+    t =   138.07s         Find the Application 'com.example.listscrolltest'
+    t =   140.03s         Find the Application 'com.example.listscrolltest'
+    t =   141.87s         Find the Application 'com.example.listscrolltest'
+    t =   143.67s         Find the Application 'com.example.listscrolltest'
+    t =   146.78s     Wait for com.example.listscrolltest to idle
+    t =   146.78s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   146.78s     Wait for com.example.listscrolltest to idle
+    t =   146.79s     Find the Application 'com.example.listscrolltest'
+    t =   148.73s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =   150.63s     Synthesize event
+    t =   150.64s         Find the Application 'com.example.listscrolltest'
+    t =   152.58s         Find the Application 'com.example.listscrolltest'
+    t =   154.53s         Find the Application 'com.example.listscrolltest'
+    t =   156.49s         Find the Application 'com.example.listscrolltest'
+    t =   158.37s         Find the Application 'com.example.listscrolltest'
+    t =   161.41s     Wait for com.example.listscrolltest to idle
+    t =   161.42s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 405.9) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 673.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   161.42s     Wait for com.example.listscrolltest to idle
+    t =   161.43s     Find the Application 'com.example.listscrolltest'
+    t =   163.07s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =   164.89s     Synthesize event
+    t =   164.90s         Find the Application 'com.example.listscrolltest'
+    t =   166.60s         Find the Application 'com.example.listscrolltest'
+    t =   168.22s         Find the Application 'com.example.listscrolltest'
+    t =   169.90s         Find the Application 'com.example.listscrolltest'
+    t =   171.62s         Find the Application 'com.example.listscrolltest'
+    t =   174.74s     Wait for com.example.listscrolltest to idle
+    t =   178.75s Find the StaticText (First Match)
+SAW slow finger. Report: upside down, 179 days, earlier more
+    t =   179.01s Added attachment named 'slow finger'
+    t =   179.01s Tear Down
+Test Case '-[ScrollTests.ScrollTests testSlowFinger]' passed (179.418 seconds).
+Test Suite 'ScrollTests' passed at 2026-12-22 05:45:21.775.
+	 Executed 1 test, with 0 failures (0 unexpected) in 179.418 (179.473) seconds
+Test Suite 'ScrollTests.xctest' passed at 2026-12-22 05:45:21.779.
+	 Executed 1 test, with 0 failures (0 unexpected) in 179.418 (179.478) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 05:45:21.780.
+	 Executed 1 test, with 0 failures (0 unexpected) in 179.418 (179.479) seconds
+2026-12-22 05:45:22.118 xcodebuild[2819:14417] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 05:45:22.130 xcodebuild[2819:14417] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 05:45:22.158 xcodebuild[2819:14417] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 05:45:22.601 xcodebuild[2819:14417] [MT] IDETestOperationsObserverDebug: 197.932 elapsed -- Testing started completed.
+2026-12-22 05:45:22.601 xcodebuild[2819:14417] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 05:45:22.601 xcodebuild[2819:14417] [MT] IDETestOperationsObserverDebug: 197.932 sec, +197.932 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/1-flip-testSlowFinger.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
