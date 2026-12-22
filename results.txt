@@ -1,0 +1,12 @@
+== 1-held-testOpenMany
+SAW the hand is the home screen
+== 2-held-testOpenFar
+SAW the hand is the home screen
+SAW far: opened row-2437. Report: upside down, 179 days, earlier more
+SAW far: done. Report: upside down, 179 days, earlier more
+SAW far: opened row-2102. Report: upside down, 515 days, earlier more
+SAW far: done. Report: upside down, 515 days, earlier more
+SAW far: opened row-1989. Report: upside down, 627 days, earlier more
+SAW far: done. Report: upside down, 627 days, earlier more
+SAW back: opened row-2190. Report: upside down, 627 days, earlier more
+SAW back: done. Report: upside down, 627 days, earlier more
