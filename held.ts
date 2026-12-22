@@ -16,6 +16,11 @@ const growth = (rows: Measured) => rows.reduce((sum, [box, height]) => sum + box
 
 /** Empty room past each end, the last offset the list was put at, and whether it is still on its way there. */
 type Place = { newest: number; past: number; offset?: number; going: boolean };
+/**
+ * A list finds its place again by the first line it may hold on to, so rows can only join before that line. The newest line
+ * of all may be words that stay the newest ("Getting later days"), so it is passed over.
+ */
+export const firstHeld = 1;
 /** Long after a phone has drawn a change, for when the list was already in its place and says nothing. */
 const surelyDrawn = 500;
 
@@ -24,7 +29,7 @@ const surelyDrawn = 500;
  *
  * iOS draws a new layout and obeys scrollToOffset in two steps, and now and then a frame falls between them. So the
  * place also goes with the layout, as `contentOffset`. `maintainVisibleContentPosition` would move the list from there,
- * so it waits until the list says it has arrived.
+ * so it waits until the list says it has arrived, and no row may join before then (`going`, the last of what this returns).
  */
 export function useHeldRow(list: RefObject<HeldList | null>) {
   /** Where the list is and how tall it is. Its onScroll and onLayout keep these. */
@@ -78,6 +83,8 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
     hold(keys: string[]) {
       before.current = { offset: at.offset, rows: measure(keys.flatMap((key) => rows.get(key)?.box ?? [])) };
     },
+    /** Puts the list somewhere, as near to it as its rows allow. */
+    put: (_offset: number) => {},
     /** Call when the list says where it is. */
     scrolled: (_offset: number) => {},
     /** Call when the list is still: takes back empty room that is off the screen. */
@@ -86,6 +93,10 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
   tools.scrolled = (to) => {
     at.offset = to;
     if (going && Math.abs(to - offset!) < 1) arrived();
+  };
+  tools.put = (to) => {
+    const box = Math.max(0, contentOf(list.current) - at.view);
+    put({ newest, past }, Math.max(0, Math.min(to, box)));
   };
   tools.trim = () => {
     const next = {
@@ -96,7 +107,7 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
   };
   const props = useMemo(() => ({
     contentOffset: offset === undefined ? undefined : { x: 0, y: offset },
-    maintainVisibleContentPosition: going ? undefined : { minIndexForVisible: 0 },
+    maintainVisibleContentPosition: going ? undefined : { minIndexForVisible: firstHeld },
   }), [offset, going]);
-  return [tools, { newest, past }, props] as const;
+  return [tools, { newest, past }, props, going] as const;
 }

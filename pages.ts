@@ -12,12 +12,12 @@ export const middle = numberOf('2026-12-22');
 const first = numberOf('2023-08-14');
 const last = middle + 17;
 
-const make = (n: number): Day => {
+export const make = (n: number): Day => {
   const date = dateOf(n);
   const weekday = new Date(date).getUTCDay();
   return { n, date, kind: weekday === 0 || weekday === 6 ? 'thin' : date.endsWith('05') ? 'tall' : 'usual', extra: 0 };
 };
-const span = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => make(from + i));
+export const span = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => make(from + i));
 
 export class Pages {
   speed: Speed = 'quick';

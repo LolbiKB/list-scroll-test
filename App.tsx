@@ -6,8 +6,9 @@ import { requireOptionalNativeModule } from 'expo';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useHeldRow, type Box } from './held';
 import { Pages, type Day, type Speed } from './pages';
+import { Ahead } from './Ahead';
 
-const ruler = requireOptionalNativeModule('Ruler');
+export const ruler = requireOptionalNativeModule('Ruler');
 ruler?.start();
 
 /** 16 cells: dark, light, 12 bits, odd parity, dark. */
@@ -27,7 +28,7 @@ const Code = ({ n }: { n: number }) => (
 
 const words = ['Rain, then sun', 'Long walk', 'Market and lunch', 'Reading', 'Garden'];
 type RowProps = { day: Day; marked: boolean; open: boolean; tap: (day: Day) => void; box: (view: Box | null) => void };
-const Row = memo(function Row({ day, marked, open, tap, box }: RowProps) {
+export const Row = memo(function Row({ day, marked, open, tap, box }: RowProps) {
   const { n, date, kind, extra } = day;
   const lines = (kind === 'tall' ? 2 : 0) + extra + (open ? 4 : 0);
   const thin = kind === 'thin';
@@ -53,13 +54,13 @@ const Row = memo(function Row({ day, marked, open, tap, box }: RowProps) {
   );
 });
 
-const Button = ({ id, on, onPress }: { id: string; on?: boolean; onPress: () => void }) => (
+export const Button = ({ id, on, onPress }: { id: string; on?: boolean; onPress: () => void }) => (
   <Pressable testID={id} accessibilityRole="button" onPress={onPress} style={[s.button, on && { backgroundColor: '#cfe3d6' }]}>
     <Text style={s.small}>{id}</Text>
   </Pressable>
 );
 
-function Screen() {
+function Screen({ more }: { more: React.ReactNode }) {
   const { top, bottom } = useSafeAreaInsets();
   const pages = useMemo(() => new Pages(), []);
   const { days, edge } = useSyncExternalStore(pages.subscribe, pages.get, pages.get);
@@ -121,6 +122,7 @@ function Screen() {
           <Button id="grow-older" onPress={() => pages.grow('older')} />
           <Button id="grow-in-glide" onPress={() => void (pages.growOn = 'glide')} />
           <Button id="grow-by-finger" onPress={() => void (pages.growOn = 'finger')} />
+          {more}
           <Button id="lift" on={lift} onPress={() => setLift(!lift)} />
         </View>
         <Text style={s.small} testID="report">{`Report: ${flip ? 'upside down' : 'usual way up'}${hold ? '' : ', hold off'}, ${days.length} days, earlier ${edge}`}</Text>
@@ -160,14 +162,15 @@ function Screen() {
 }
 
 export default function App() {
+  const [ahead, setAhead] = useState(false);
   return (
     <SafeAreaProvider>
-      <Screen />
+      {ahead ? <Ahead /> : <Screen more={<Button id="ahead" onPress={() => setAhead(true)} />} />}
     </SafeAreaProvider>
   );
 }
 
-const s = StyleSheet.create({
+export const s = StyleSheet.create({
   row: { paddingHorizontal: 16 },
   text: { fontSize: 15, lineHeight: 20, color: '#1b1b1b' },
   small: { fontSize: 13, lineHeight: 18, color: '#555' },

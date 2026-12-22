@@ -237,6 +237,52 @@ final class ScrollTests: XCTestCase {
     sleep(2)
     openSome("back")
   }
+  /// The list opens on today: with nothing read yet, then twice with every page it read. Nobody touches it.
+  func testOpenings() {
+    for off in [false, true] {
+      if off { press("mondays") }
+      for plan in [42, 56, 70, 91, 133, 182] {
+        press("plan-\(plan)")
+        press("opened")
+        sleep(4)
+        say("\(plan)\(off ? " off" : "") first")
+        for _ in 0..<2 {
+          press("opened")
+          press("opened")
+          sleep(2)
+        }
+      }
+    }
+  }
+  /// Down through every coming week and back up, with pages landing on the way.
+  func testLaterWeeks() {
+    press("plan-182")
+    press("opened")
+    sleep(1)
+    for _ in 0..<14 { drag(from: 0.9, to: 0.25, .fast) }
+    say("the newest end")
+    for _ in 0..<14 { back(1) }
+    say("back")
+    press("opened")
+    press("opened")
+    for _ in 0..<6 { drag(from: 0.9, to: 0.4, .default) }
+    say("opened again and moved")
+  }
+  /// Days opened while later weeks are still joining, and at the newest end.
+  func testOpenAhead() {
+    press("plan-91")
+    press("opened")
+    sleep(3)
+    openSome("this week")
+    for _ in 0..<3 {
+      for _ in 0..<2 { drag(from: 0.9, to: 0.25, .fast) }
+      sleep(1)
+      openSome("later")
+    }
+    for _ in 0..<10 { drag(from: 0.9, to: 0.25, .fast) }
+    sleep(2)
+    openSome("newest")
+  }
   func testOpenFirst() {
     for _ in 0..<60 where !report.contains("earlier end") { back(2, XCUIGestureVelocity(3000)) }
     back(6, XCUIGestureVelocity(3000))
