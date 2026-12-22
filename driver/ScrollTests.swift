@@ -222,6 +222,21 @@ final class ScrollTests: XCTestCase {
       tap(all[all.count / 2 - 1])
     }
   }
+  /// The open row is far off the screen, and no longer drawn, when another opens and closes it.
+  func testOpenFar() {
+    for _ in 0..<14 { drag(from: 0.9, to: 0.25, .fast) }
+    sleep(2)
+    let first = rows().filter { $0.frame.height > 50 }[3]
+    tap(first)
+    for pages in [4, 12, 4] {
+      back(pages, XCUIGestureVelocity(3000))
+      sleep(2)
+      openSome("far")
+    }
+    for _ in 0..<20 { drag(from: 0.9, to: 0.25, .fast) }
+    sleep(2)
+    openSome("back")
+  }
   func testOpenFirst() {
     for _ in 0..<60 where !report.contains("earlier end") { back(2, XCUIGestureVelocity(3000)) }
     back(6, XCUIGestureVelocity(3000))
