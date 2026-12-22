@@ -1,0 +1,17 @@
+== 1-held-testOpenNewest
+SAW the hand is the home screen
+SAW newest: opened row-2562. Report: upside down, 123 days, earlier more
+SAW newest: done. Report: upside down, 123 days, earlier more
+SAW back at the last day. Report: upside down, 123 days, earlier more
+== 2-held-testOpenMiddle
+SAW the hand is the home screen
+SAW middle: opened row-2490. Report: upside down, 123 days, earlier more
+SAW middle: done. Report: upside down, 123 days, earlier more
+SAW further: opened row-2477. Report: upside down, 123 days, earlier more
+SAW further: done. Report: upside down, 123 days, earlier more
+== 3-held-testOpenFirst
+SAW the hand is the home screen
+SAW first: opened row-1325. Report: upside down, 1244 days, earlier end
+SAW first: done. Report: upside down, 1244 days, earlier end
+SAW first day row-1321. Report: upside down, 1244 days, earlier end
+SAW back at the first day. Report: upside down, 1244 days, earlier end
