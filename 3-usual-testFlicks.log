@@ -1,0 +1,121 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testFlicks" -resultBundlePath out/3-usual-testFlicks.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/3-usual-testFlicks.xcresult
+
+2026-12-22 06:57:13.510 xcodebuild[89117:214369] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 06:57:19.492035+0000 ScrollTests-Runner[89135:214633] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 06:57:27.362.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 06:57:27.363.
+Test Suite 'ScrollTests' started at 2026-12-22 06:57:27.363.
+Test Case '-[ScrollTests.ScrollTests testFlicks]' started.
+    t =     0.05s Start Test at 2026-12-22 06:57:27.408
+    t =     0.21s Set Up
+    t =     0.21s     Open com.example.listscrolltest
+    t =     0.22s         Launch com.example.listscrolltest
+    t =     0.22s             Terminate com.example.listscrolltest:46383
+objc[89135]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.RB8YNu/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1072a0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.RB8YNu/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1072f4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.84s             Setting up automation session
+    t =     7.52s             Wait for com.example.listscrolltest to idle
+    t =     9.67s     Waiting 60.0s for "list" Any to exist
+    t =    10.68s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =    10.68s             Checking existence of `"list" Any`
+    t =    10.77s     Waiting 60.0s for "bounce" Any to exist
+    t =    11.80s         Checking `Expect predicate `existsNoRetry == 1` for object "bounce" Any`
+    t =    11.80s             Checking existence of `"bounce" Any`
+    t =    11.85s     Tap "bounce" Any
+    t =    11.85s         Wait for com.example.listscrolltest to idle
+    t =    11.86s         Find the "bounce" Any
+    t =    11.89s         Check for interrupting elements affecting "bounce" Button
+    t =    13.17s         Synthesize event
+    t =    13.57s         Wait for com.example.listscrolltest to idle
+    t =    15.58s     Find the "list" Any
+    t =    15.65s     Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "row-"'
+    t =    18.00s     Find the Any (Element at index 0)
+    t =    19.22s     Find the Any (Element at index 1)
+    t =    20.33s     Find the Any (Element at index 2)
+    t =    21.37s     Find the Any (Element at index 3)
+    t =    22.57s     Find the Any (Element at index 4)
+    t =    23.66s     Find the Any (Element at index 5)
+    t =    24.73s     Find the Any (Element at index 6)
+    t =    25.84s     Find the Any (Element at index 7)
+    t =    26.96s     Find the Any (Element at index 8)
+    t =    27.99s     Find the Any (Element at index 9)
+    t =    29.10s     Find the Any (Element at index 10)
+    t =    30.16s     Find the Any (Element at index 11)
+    t =    31.20s     Find the Any (Element at index 12)
+    t =    32.28s     Find the Any (Element at index 13)
+    t =    33.60s     Find the Any (Element at index 14)
+    t =    34.72s     Find the Any (Element at index 15)
+    t =    35.83s     Find the Any (Element at index 16)
+    t =    36.93s     Find the Any (Element at index 17)
+    t =    37.96s     Find the Any (Element at index 18)
+    t =    39.03s     Find the Any (Element at index 19)
+    t =    40.25s     Find the Any (Element at index 20)
+    t =    41.39s     Find the Any (Element at index 21)
+    t =    42.49s     Find the Any (Element at index 22)
+    t =    43.67s     Find the Any (Element at index 23)
+    t =    44.81s     Find the Any (Element at index 24)
+    t =    45.92s     Find the Any (Element at index 25)
+    t =    47.43s     Find the Any (Element at index 26)
+    t =    48.87s     Find the Any (Element at index 27)
+    t =    50.13s     Find the Any (Element at index 28)
+    t =    51.33s     Find the Any (Element at index 29)
+    t =    52.52s     Find the Any (Element at index 30)
+    t =    53.91s     Find the Any (Element at index 31)
+    t =    55.09s     Find the Any (Element at index 32)
+    t =    56.40s     Find the Any (Element at index 33)
+    t =    57.83s     Find the Any (Element at index 34)
+    t =    59.02s     Find the Any (Element at index 35)
+    t =    60.30s     Find the Any (Element at index 36)
+    t =    61.57s     Find the Any (Element at index 37)
+    t =    62.73s     Find the Any (Element at index 38)
+    t =    63.93s     Find the Any (Element at index 39)
+    t =    65.18s     Find the Any (Element at index 40)
+    t =    66.53s     Find the Any (Element at index 41)
+    t =    67.85s     Find the Any (Element at index 42)
+    t =    69.19s     Find the Any (Element at index 43)
+    t =    70.38s     Find the Any (Element at index 44)
+    t =    71.52s     Find the Any (Element at index 45)
+    t =    72.70s     Find the Any (Element at index 46)
+    t =    74.44s     Find the Any (Element at index 47)
+    t =    75.92s     Find the Any (Element at index 48)
+    t =    77.38s     Find the Any (Element at index 49)
+    t =    78.74s     Find the Any (Element at index 50)
+    t =    79.96s     Find the Any (Element at index 51)
+    t =    81.16s     Find the Any (Element at index 52)
+    t =    82.29s     Find the Any (Element at index 53)
+    t =    83.41s     Find the Any (Element at index 54)
+    t =    84.44s     Find the Any (Element at index 55)
+    t =    85.49s     Find the Any (Element at index 56)
+    t =    86.52s     Find the Any (Element at index 57)
+    t =    87.65s     Find the "row-2499" Other
+    t =    89.04s     Find the Any (Element at index 58)
+    t =    90.19s     Find the "row-2500" Other
+    t =    91.38s     Find the Any (Element at index 59)
+    t =    92.58s     Find the "row-2501" Other
+    t =    93.82s     Find the Any (Element at index 60)
+    t =    95.05s     Find the "row-2502" Other
+    t =    96.59s     Find the Any (Element at index 61)
+    t =    98.17s     Find the "row-2503" Other
+    t =    99.60s     Find the Any (Element at index 62)
+    t =   101.00s     Find the "row-2504" Other
+    t =   102.37s     Find the Any (Element at index 63)
+    t =   103.70s     Find the "row-2505" Other
+    t =   105.10s     Find the Any (Element at index 64)
+    t =   106.52s     Find the "row-2506" Other
+    t =   108.01s     Find the Any (Element at index 65)
+    t =   109.79s     Find the "row-2507" Other
+    t =   111.51s     Find the Any (Element at index 66)
+    t =   113.36s     Find the "row-2508" Other
+    t =   115.24s     Find the Any (Element at index 67)
+    t =   117.06s     Find the "row-2509" Other
+    t =   118.68s     Find the Any (Element at index 68)
+    t =   120.40s     Find the "row-2510" Other
+    t =   121.91s     Find the Any (Element at index 69)
+    t =   124.21s     Find the "row-2511" Other
+    t =   126.33s     Find the Any (Element at index 70)
+    t =   128.46s     Find the "row-2512" Other
+    t =   130.61s     Find the Any (Element at index 71)

@@ -1,0 +1,7 @@
+== 1-usual-testFlicks
+SAW the hand is the app
+SAW flicks. Report: usual way up, 571 days, earlier reading
+== 2-usual-testFlicks
+SAW the hand is the home screen
+SAW flicks. Report: usual way up, 459 days, earlier more
+== 3-usual-testFlicks

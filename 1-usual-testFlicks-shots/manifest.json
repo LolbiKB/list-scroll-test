@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "ADCA8A4D-4689-4904-BF05-EF5AA91A9804.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "flicks_0_E185545C-3A6D-4048-84E3-28BED2748724.png",
+        "timestamp" : 1797921911.48
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testFlicks()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testFlicks"
+  }
+]
