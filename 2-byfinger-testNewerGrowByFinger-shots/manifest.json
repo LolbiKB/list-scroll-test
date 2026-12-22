@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "C27A44B4-9C80-4CDA-8C91-515D517C2B9B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "newer days grew under the finger_0_36940D77-DA8A-401B-815B-ADB48EFB80BB.png",
+        "timestamp" : 1797927553.047
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testNewerGrowByFinger()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testNewerGrowByFinger"
+  }
+]
