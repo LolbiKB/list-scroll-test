@@ -1,0 +1,3 @@
+== 1-old-testOpenings
+TEST FAILED
+<unknown>:0: error: -[ScrollTests.ScrollTests testOpenings] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"list" IN identifiers'`, given input App element pid: 3944

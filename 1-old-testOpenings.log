@@ -1,0 +1,73 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testOpenings" -resultBundlePath out/1-old-testOpenings.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/1-old-testOpenings.xcresult
+
+2026-12-22 10:49:36.103 xcodebuild[2858:15002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 10:49:44.213870+0000 ScrollTests-Runner[3646:17357] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 10:49:58.574.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 10:49:58.587.
+Test Suite 'ScrollTests' started at 2026-12-22 10:49:58.587.
+Test Case '-[ScrollTests.ScrollTests testOpenings]' started.
+    t =     0.05s Start Test at 2026-12-22 10:49:58.638
+    t =     1.00s Set Up
+    t =     1.00s     Open com.example.listscrolltest
+    t =     1.00s         Launch com.example.listscrolltest
+    t =     1.90s             Setting up automation session
+objc[3646]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.2EGGfa/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107738310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.2EGGfa/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10776c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     7.68s             Wait for com.example.listscrolltest to idle
+    t =     9.45s     Waiting 60.0s for "list" Any to exist
+    t =    10.50s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =    10.50s             Checking existence of `"list" Any`
+    t =    10.63s     Waiting 60.0s for "ahead" Any to exist
+    t =    11.70s         Checking `Expect predicate `existsNoRetry == 1` for object "ahead" Any`
+    t =    11.70s             Checking existence of `"ahead" Any`
+    t =    11.75s     Tap "ahead" Any
+    t =    11.75s         Wait for com.example.listscrolltest to idle
+    t =    11.76s         Find the "ahead" Any
+    t =    11.78s         Check for interrupting elements affecting "ahead" Button
+    t =    12.09s         Synthesize event
+    t =    12.69s         Wait for com.example.listscrolltest to idle
+    t =    12.70s     Waiting 60.0s for "old" Any to exist
+    t =    13.78s         Checking `Expect predicate `existsNoRetry == 1` for object "old" Any`
+    t =    13.78s             Checking existence of `"old" Any`
+    t =    13.84s     Tap "old" Any
+    t =    13.84s         Wait for com.example.listscrolltest to idle
+    t =    13.84s         Find the "old" Any
+    t =    13.87s         Check for interrupting elements affecting "old" Button
+    t =    14.05s         Synthesize event
+    t =    14.36s         Wait for com.example.listscrolltest to idle
+    t =    16.38s     Find the "list" Any
+    t =    17.44s         Find the "list" Any (retry 1)
+    t =    18.52s         Find the "list" Any (retry 2)
+    t =    18.56s         Collecting debug information to assist test failure triage
+    t =    18.56s             Requesting snapshot of accessibility hierarchy for app with pid 3944
+    t =    18.61s         Requesting snapshot of accessibility hierarchy for app with pid 3944
+    t =    18.69s         Requesting snapshot of accessibility hierarchy for app with pid 3944
+<unknown>:0: error: -[ScrollTests.ScrollTests testOpenings] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"list" IN identifiers'`, given input App element pid: 3944
+    t =    20.11s Tear Down
+Test Case '-[ScrollTests.ScrollTests testOpenings]' failed (20.349 seconds).
+Test Suite 'ScrollTests' failed at 2026-12-22 10:50:18.986.
+	 Executed 1 test, with 1 failure (0 unexpected) in 20.349 (20.399) seconds
+Test Suite 'ScrollTests.xctest' failed at 2026-12-22 10:50:18.986.
+	 Executed 1 test, with 1 failure (0 unexpected) in 20.349 (20.399) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 10:50:18.987.
+	 Executed 1 test, with 1 failure (0 unexpected) in 20.349 (20.413) seconds
+2026-12-22 10:50:19.429 xcodebuild[2858:15002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 10:50:19.430 xcodebuild[2858:15002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 10:50:19.432 xcodebuild[2858:15002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 10:51:24.953 xcodebuild[2858:15002] [MT] IDETestOperationsObserverDebug: 110.726 elapsed -- Testing started completed.
+2026-12-22 10:51:24.953 xcodebuild[2858:15002] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:51:24.954 xcodebuild[2858:15002] [MT] IDETestOperationsObserverDebug: 110.726 sec, +110.726 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/1-old-testOpenings.xcresult
+
+Failing tests:
+	ScrollTests.testOpenings()
+
+** TEST EXECUTE FAILED **
+
+Testing started
