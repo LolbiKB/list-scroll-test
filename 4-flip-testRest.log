@@ -1,0 +1,334 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testRest" -resultBundlePath out/4-flip-testRest.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/4-flip-testRest.xcresult
+
+2026-12-22 06:00:24.858 xcodebuild[55489:141398] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 06:00:28.933092+0000 ScrollTests-Runner[55989:142568] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 06:00:35.479.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 06:00:35.482.
+Test Suite 'ScrollTests' started at 2026-12-22 06:00:35.483.
+Test Case '-[ScrollTests.ScrollTests testRest]' started.
+    t =     0.02s Start Test at 2026-12-22 06:00:35.504
+    t =     0.11s Set Up
+    t =     0.11s     Open com.example.listscrolltest
+    t =     0.11s         Launch com.example.listscrolltest
+    t =     0.11s             Terminate com.example.listscrolltest:37025
+    t =     2.00s             Setting up automation session
+objc[55989]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.iBHXIo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105a2c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.iBHXIo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105a80398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     7.88s             Wait for com.example.listscrolltest to idle
+    t =     9.37s     Waiting 60.0s for "list" Any to exist
+    t =    10.41s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =    10.41s             Checking existence of `"list" Any`
+    t =    10.54s     Waiting 60.0s for "flip" Any to exist
+    t =    11.54s         Checking `Expect predicate `existsNoRetry == 1` for object "flip" Any`
+    t =    11.55s             Checking existence of `"flip" Any`
+    t =    11.57s     Tap "flip" Any
+    t =    11.57s         Wait for com.example.listscrolltest to idle
+    t =    11.58s         Find the "flip" Any
+    t =    11.59s         Check for interrupting elements affecting "flip" Button
+    t =    12.87s         Synthesize event
+    t =    13.28s         Wait for com.example.listscrolltest to idle
+    t =    15.30s     Find the "list" Any
+    t =    15.34s Waiting 60.0s for "slow" Any to exist
+    t =    16.39s     Checking `Expect predicate `existsNoRetry == 1` for object "slow" Any`
+    t =    16.40s         Checking existence of `"slow" Any`
+    t =    16.41s Tap "slow" Any
+    t =    16.41s     Wait for com.example.listscrolltest to idle
+    t =    16.42s     Find the "slow" Any
+    t =    16.43s     Check for interrupting elements affecting "slow" Button
+    t =    17.78s     Synthesize event
+    t =    18.09s     Wait for com.example.listscrolltest to idle
+    t =    18.10s Find the StaticText (First Match)
+    t =    18.12s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 372.5) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 807.1) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    18.12s     Wait for com.example.listscrolltest to idle
+    t =    18.12s     Find the Application 'com.example.listscrolltest'
+    t =    19.28s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    20.74s     Synthesize event
+    t =    20.75s         Find the Application 'com.example.listscrolltest'
+    t =    21.93s         Find the Application 'com.example.listscrolltest'
+    t =    23.44s         Find the Application 'com.example.listscrolltest'
+    t =    24.89s         Find the Application 'com.example.listscrolltest'
+    t =    26.13s         Find the Application 'com.example.listscrolltest'
+    t =    28.38s     Wait for com.example.listscrolltest to idle
+    t =    30.17s Find the StaticText (First Match)
+    t =    30.19s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 372.5) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 807.1) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    30.19s     Wait for com.example.listscrolltest to idle
+    t =    30.19s     Find the Application 'com.example.listscrolltest'
+    t =    31.35s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    32.59s     Synthesize event
+    t =    32.60s         Find the Application 'com.example.listscrolltest'
+    t =    33.59s         Find the Application 'com.example.listscrolltest'
+    t =    34.48s         Find the Application 'com.example.listscrolltest'
+    t =    35.35s         Find the Application 'com.example.listscrolltest'
+    t =    36.26s         Find the Application 'com.example.listscrolltest'
+    t =    38.00s     Wait for com.example.listscrolltest to idle
+    t =    39.77s Find the StaticText (First Match)
+    t =    39.78s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 372.5) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 807.1) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    39.78s     Wait for com.example.listscrolltest to idle
+    t =    39.79s     Find the Application 'com.example.listscrolltest'
+    t =    40.67s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    41.60s     Synthesize event
+    t =    41.60s         Find the Application 'com.example.listscrolltest'
+    t =    42.48s         Find the Application 'com.example.listscrolltest'
+    t =    43.35s         Find the Application 'com.example.listscrolltest'
+    t =    44.33s         Find the Application 'com.example.listscrolltest'
+    t =    45.28s         Find the Application 'com.example.listscrolltest'
+    t =    47.04s     Wait for com.example.listscrolltest to idle
+    t =    48.81s Find the StaticText (First Match)
+    t =    48.83s Press Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 372.5) for 0.0 seconds, then drag to Application 'com.example.listscrolltest'[0.00, 0.00] -> (201.0, 807.1) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    48.83s     Wait for com.example.listscrolltest to idle
+    t =    48.84s     Find the Application 'com.example.listscrolltest'
+    t =    49.70s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    50.62s     Synthesize event
+    t =    50.62s         Find the Application 'com.example.listscrolltest'
+    t =    51.55s         Find the Application 'com.example.listscrolltest'
+    t =    52.40s         Find the Application 'com.example.listscrolltest'
+    t =    53.35s         Find the Application 'com.example.listscrolltest'
+    t =    54.22s         Find the Application 'com.example.listscrolltest'
+    t =    55.95s     Wait for com.example.listscrolltest to idle
+    t =    57.71s Find the StaticText (First Match)
+    t =    57.74s Find the StaticText (First Match)
+    t =    57.76s Find the StaticText (First Match)
+    t =    57.78s Find the StaticText (First Match)
+    t =    57.80s Find the StaticText (First Match)
+    t =    57.82s Find the StaticText (First Match)
+    t =    57.84s Find the StaticText (First Match)
+    t =    57.86s Find the StaticText (First Match)
+    t =    57.88s Find the StaticText (First Match)
+    t =    57.89s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "row-"'
+    t =    60.02s Find the Any (Element at index 0)
+    t =    61.82s Find the Any (Element at index 1)
+    t =    63.54s Find the Any (Element at index 2)
+    t =    65.50s Find the Any (Element at index 3)
+    t =    67.41s Find the Any (Element at index 4)
+    t =    69.45s Find the Any (Element at index 5)
+    t =    71.35s Find the Any (Element at index 6)
+    t =    73.18s Find the Any (Element at index 7)
+    t =    75.59s Find the Any (Element at index 8)
+    t =    77.73s Find the Any (Element at index 9)
+    t =    80.06s Find the Any (Element at index 10)
+    t =    82.27s Find the Any (Element at index 11)
+    t =    84.40s Find the Any (Element at index 12)
+    t =    87.24s Find the Any (Element at index 13)
+    t =    89.64s Find the Any (Element at index 14)
+    t =    91.74s Find the Any (Element at index 15)
+    t =    94.01s Find the Any (Element at index 16)
+    t =    96.28s Find the Any (Element at index 17)
+    t =    98.53s Find the Any (Element at index 18)
+    t =   100.55s Find the Any (Element at index 19)
+    t =   102.71s Find the Any (Element at index 20)
+    t =   105.48s Find the Any (Element at index 21)
+    t =   108.25s Find the Any (Element at index 22)
+    t =   110.90s Find the Any (Element at index 23)
+    t =   113.45s Find the Any (Element at index 24)
+    t =   115.47s Find the Any (Element at index 25)
+    t =   117.51s Find the Any (Element at index 26)
+    t =   119.58s Find the Any (Element at index 27)
+    t =   121.43s Find the Any (Element at index 28)
+    t =   123.18s Find the Any (Element at index 29)
+    t =   125.20s Find the Any (Element at index 30)
+    t =   127.04s Find the Any (Element at index 31)
+    t =   128.84s Find the Any (Element at index 32)
+    t =   130.74s Find the Any (Element at index 33)
+    t =   132.69s Find the Any (Element at index 34)
+    t =   134.59s Find the Any (Element at index 35)
+    t =   136.33s Find the Any (Element at index 36)
+    t =   138.09s Find the Any (Element at index 37)
+    t =   139.85s Find the Any (Element at index 38)
+    t =   141.67s Find the Any (Element at index 39)
+    t =   143.49s Find the Any (Element at index 40)
+    t =   145.66s Find the Any (Element at index 41)
+    t =   147.65s Find the Any (Element at index 42)
+    t =   149.68s Find the Any (Element at index 43)
+    t =   151.64s Find the Any (Element at index 44)
+    t =   153.38s Find the Any (Element at index 45)
+    t =   155.15s Find the Any (Element at index 46)
+    t =   156.97s Find the Any (Element at index 47)
+    t =   158.72s Find the Any (Element at index 48)
+    t =   160.50s Find the Any (Element at index 49)
+    t =   162.71s Find the Any (Element at index 50)
+    t =   164.77s Find the Any (Element at index 51)
+    t =   167.02s Find the Any (Element at index 52)
+    t =   169.14s Find the Any (Element at index 53)
+    t =   171.03s Find the Any (Element at index 54)
+    t =   172.97s Find the Any (Element at index 55)
+    t =   174.82s Find the Any (Element at index 56)
+    t =   176.84s Find the Any (Element at index 57)
+    t =   179.24s Find the Any (Element at index 58)
+    t =   181.65s Find the Any (Element at index 59)
+    t =   184.25s Find the Any (Element at index 60)
+    t =   186.63s Find the Any (Element at index 61)
+    t =   188.87s Find the Any (Element at index 62)
+    t =   191.19s Find the Any (Element at index 63)
+    t =   194.42s Find the Any (Element at index 64)
+    t =   197.15s Find the "row-2026-09-16" Other
+    t =   199.43s Find the Any (Element at index 65)
+    t =   202.02s Find the "row-2026-09-17" Other
+    t =   203.97s Find the Any (Element at index 66)
+    t =   206.11s Find the "row-2026-09-18" Other
+    t =   208.56s Find the Any (Element at index 67)
+    t =   211.32s Find the "row-2026-09-19" Other
+    t =   213.73s Find the Any (Element at index 68)
+    t =   216.18s Find the "row-2026-09-20" Other
+    t =   218.54s Find the Any (Element at index 69)
+    t =   220.77s Find the "row-2026-09-21" Other
+    t =   222.86s Find the Any (Element at index 70)
+    t =   225.05s Find the "row-2026-09-22" Other
+    t =   227.02s Find the Any (Element at index 71)
+    t =   228.97s Find the "row-2026-09-23" Other
+    t =   231.01s Find the Any (Element at index 72)
+    t =   233.40s Find the "row-2026-09-24" Other
+    t =   235.70s Find the Any (Element at index 73)
+    t =   238.19s Find the "row-2026-09-25" Other
+    t =   240.39s Find the Any (Element at index 74)
+    t =   242.47s Find the "row-2026-09-26" Other
+    t =   244.50s Find the Any (Element at index 75)
+    t =   246.60s Find the "row-2026-09-27" Other
+    t =   248.72s Find the Any (Element at index 76)
+    t =   250.65s Find the "row-2026-09-28" Other
+    t =   252.54s Find the Any (Element at index 77)
+    t =   254.39s Find the "row-2026-09-29" Other
+    t =   256.47s Find the Any (Element at index 78)
+    t =   258.44s Find the "row-2026-09-30" Other
+    t =   260.55s Find the Any (Element at index 79)
+    t =   262.76s Find the "row-2026-10-01" Other
+    t =   264.97s Find the Any (Element at index 80)
+    t =   266.91s Find the "row-2026-10-02" Other
+    t =   268.84s Find the Any (Element at index 81)
+    t =   270.86s Find the "row-2026-10-03" Other
+    t =   272.88s Find the Any (Element at index 82)
+    t =   274.93s Find the "row-2026-10-04" Other
+    t =   277.07s Find the Any (Element at index 83)
+    t =   279.18s Find the "row-2026-10-05" Other
+    t =   281.13s Find the Any (Element at index 84)
+    t =   283.09s Find the "row-2026-10-06" Other
+    t =   285.11s Find the Any (Element at index 85)
+    t =   287.08s Find the "row-2026-10-07" Other
+    t =   289.09s Find the Any (Element at index 86)
+    t =   291.23s Find the "row-2026-10-08" Other
+    t =   293.29s Find the Any (Element at index 87)
+    t =   295.29s Find the "row-2026-10-09" Other
+    t =   297.43s Find the Any (Element at index 88)
+    t =   299.57s Find the "row-2026-10-10" Other
+    t =   301.71s Find the Any (Element at index 89)
+    t =   303.98s Find the "row-2026-10-11" Other
+    t =   306.47s Find the Any (Element at index 90)
+    t =   309.31s Find the "row-2026-10-12" Other
+    t =   311.78s Find the Any (Element at index 91)
+    t =   314.05s Find the "row-2026-10-13" Other
+    t =   316.14s Find the Any (Element at index 92)
+    t =   318.38s Find the "row-2026-10-14" Other
+    t =   320.51s Find the Any (Element at index 93)
+    t =   322.79s Find the "row-2026-10-15" Other
+    t =   325.23s Find the Any (Element at index 94)
+    t =   327.50s Find the "row-2026-10-16" Other
+    t =   329.63s Find the Any (Element at index 95)
+    t =   331.79s Find the "row-2026-10-17" Other
+    t =   333.91s Find the Any (Element at index 96)
+    t =   336.07s Find the "row-2026-10-18" Other
+    t =   338.37s Find the Any (Element at index 97)
+    t =   340.94s Find the "row-2026-10-19" Other
+    t =   343.53s Find the Any (Element at index 98)
+    t =   345.84s Find the "row-2026-10-20" Other
+    t =   348.00s Find the Any (Element at index 99)
+    t =   350.19s Find the "row-2026-10-21" Other
+    t =   352.43s Find the Any (Element at index 100)
+    t =   354.61s Find the "row-2026-10-22" Other
+    t =   357.04s Find the Any (Element at index 101)
+    t =   359.45s Find the "row-2026-10-23" Other
+    t =   361.75s Find the Any (Element at index 102)
+    t =   363.93s Find the "row-2026-10-24" Other
+    t =   366.24s Find the Any (Element at index 103)
+    t =   368.53s Find the "row-2026-10-25" Other
+    t =   370.88s Find the Any (Element at index 104)
+    t =   373.30s Find the "row-2026-10-26" Other
+    t =   376.68s Find the Any (Element at index 105)
+    t =   379.82s Find the "row-2026-10-27" Other
+    t =   382.75s Find the Any (Element at index 106)
+    t =   385.64s Find the "row-2026-10-28" Other
+    t =   388.26s Find the Any (Element at index 107)
+    t =   390.71s Find the "row-2026-10-29" Other
+    t =   393.13s Find the Any (Element at index 108)
+    t =   395.53s Find the "row-2026-10-30" Other
+    t =   397.73s Find the Any (Element at index 109)
+    t =   399.98s Find the "row-2026-10-31" Other
+    t =   402.15s Find the Any (Element at index 110)
+    t =   404.45s Find the "row-2026-11-01" Other
+    t =   406.90s Find the Any (Element at index 111)
+    t =   409.33s Find the "row-2026-11-02" Other
+    t =   411.68s Find the Any (Element at index 112)
+    t =   413.97s Find the "row-2026-11-03" Other
+    t =   416.22s Find the Any (Element at index 113)
+    t =   418.48s Find the "row-2026-11-04" Other
+    t =   420.82s Find the Any (Element at index 114)
+    t =   423.28s Find the "row-2026-11-05" Other
+    t =   425.79s Find the Any (Element at index 115)
+    t =   428.24s Find the "row-2026-11-06" Other
+    t =   430.61s Find the Any (Element at index 116)
+    t =   432.98s Find the "row-2026-11-07" Other
+    t =   435.40s Find the Any (Element at index 117)
+    t =   437.83s Find the "row-2026-11-08" Other
+    t =   440.39s Find the Any (Element at index 118)
+    t =   442.89s Find the "row-2026-11-09" Other
+    t =   445.25s Find the Any (Element at index 119)
+    t =   447.95s Find the "row-2026-11-10" Other
+    t =   450.48s Find the Any (Element at index 120)
+    t =   453.20s Find the "row-2026-11-11" Other
+    t =   456.08s Find the Any (Element at index 121)
+    t =   458.74s Find the "row-2026-11-12" Other
+    t =   461.06s Find the Any (Element at index 122)
+    t =   463.40s Find the "row-2026-11-13" Other
+    t =   465.84s Find the "row-2026-09-17" Other
+    t =   467.72s Find the "row-2026-09-16" Other
+    t =   469.48s Find the "row-2026-09-18" Other
+    t =   471.45s Find the "row-2026-09-17" Other
+    t =   473.35s Find the "row-2026-09-19" Other
+    t =   475.30s Find the "row-2026-09-18" Other
+    t =   477.21s Find the "row-2026-09-20" Other
+    t =   479.11s Find the "row-2026-09-19" Other
+    t =   481.03s Find the "row-2026-09-21" Other
+    t =   482.98s Find the "row-2026-09-20" Other
+    t =   484.96s Find the "row-2026-09-22" Other
+    t =   487.01s Find the "row-2026-09-21" Other
+    t =   489.08s Find the "row-2026-09-23" Other
+    t =   491.10s Find the "row-2026-09-22" Other
+    t =   493.04s Find the "row-2026-09-24" Other
+    t =   495.04s Find the "row-2026-09-23" Other
+    t =   497.64s Find the "row-2026-09-25" Other
+    t =   500.36s Find the "row-2026-09-24" Other
+    t =   503.02s Find the "row-2026-09-26" Other
+    t =   505.56s Find the "row-2026-09-25" Other
+    t =   507.91s Find the "row-2026-09-27" Other
+    t =   509.98s Find the "row-2026-09-26" Other
+    t =   511.90s Find the "row-2026-09-28" Other
+    t =   513.87s Find the "row-2026-09-27" Other
+    t =   515.86s Find the "row-2026-09-16" Other
+    t =   517.83s Find the "row-2026-09-16" Other
+    t =   525.02s Find the "row-2026-09-16" Any
+    t =   526.86s Find the StaticText (First Match)
+SAW at rest: row-2026-09-16 before 215.3333511352539, after 215.3333511352539. Report: upside down, 179 days, earlier more
+    t =   527.12s Added attachment named 'at rest: row-2026-09-16 before 215.33335'
+    t =   527.17s Tear Down
+Test Case '-[ScrollTests.ScrollTests testRest]' passed (527.508 seconds).
+Test Suite 'ScrollTests' passed at 2026-12-22 06:09:23.019.
+	 Executed 1 test, with 0 failures (0 unexpected) in 527.508 (527.536) seconds
+Test Suite 'ScrollTests.xctest' passed at 2026-12-22 06:09:23.027.
+	 Executed 1 test, with 0 failures (0 unexpected) in 527.508 (527.544) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 06:09:23.027.
+	 Executed 1 test, with 0 failures (0 unexpected) in 527.508 (527.548) seconds
+2026-12-22 06:09:23.527 xcodebuild[55489:141398] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 06:09:23.540 xcodebuild[55489:141398] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 06:09:23.625 xcodebuild[55489:141398] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 06:09:24.060 xcodebuild[55489:141398] [MT] IDETestOperationsObserverDebug: 539.368 elapsed -- Testing started completed.
+2026-12-22 06:09:24.060 xcodebuild[55489:141398] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 06:09:24.060 xcodebuild[55489:141398] [MT] IDETestOperationsObserverDebug: 539.368 sec, +539.368 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/4-flip-testRest.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

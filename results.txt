@@ -1,0 +1,8 @@
+== 1-flip-testSlowFlicks
+SAW slow flicks. Report: upside down, 515 days, earlier more
+== 2-flip-testSlowFlicks
+SAW slow flicks. Report: upside down, 515 days, earlier more
+== 3-flip-testSlowFlicks
+SAW slow flicks. Report: upside down, 515 days, earlier more
+== 4-flip-testRest
+SAW at rest: row-2026-09-16 before 215.3333511352539, after 215.3333511352539. Report: upside down, 179 days, earlier more
