@@ -1,0 +1,14 @@
+== 1-new-testOpenings
+SAW the hand is the home screen
+SAW 42 first. Report: planned 42 days ahead, 56 days, earlier more, later more
+SAW 56 first. Report: planned 56 days ahead, 56 days, earlier more, later more
+SAW 70 first. Report: planned 70 days ahead, 56 days, earlier more, later more
+SAW 91 first. Report: planned 91 days ahead, 56 days, earlier more, later more
+SAW 133 first. Report: planned 133 days ahead, 56 days, earlier more, later more
+SAW 182 first. Report: planned 182 days ahead, 56 days, earlier more, later more
+SAW 42 off first. Report: planned 42 days ahead, Mondays off, 56 days, earlier more, later more
+SAW 56 off first. Report: planned 56 days ahead, Mondays off, 56 days, earlier more, later more
+SAW 70 off first. Report: planned 70 days ahead, Mondays off, 56 days, earlier more, later more
+SAW 91 off first. Report: planned 91 days ahead, Mondays off, 56 days, earlier more, later more
+SAW 133 off first. Report: planned 133 days ahead, Mondays off, 56 days, earlier more, later more
+SAW 182 off first. Report: planned 182 days ahead, Mondays off, 56 days, earlier more, later more
