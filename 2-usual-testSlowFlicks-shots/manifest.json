@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "724D98B5-DA0A-401A-8D22-ECF45C4D7737.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "slow flicks_0_06137F41-349B-464D-8255-D501E2AB23E1.png",
+        "timestamp" : 1797919105.55
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testSlowFlicks()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testSlowFlicks"
+  }
+]
