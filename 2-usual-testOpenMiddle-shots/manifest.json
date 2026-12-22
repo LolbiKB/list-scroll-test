@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "D1E5DEA6-C90E-46DC-A64F-41FEB8C1B73D.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-22 at 07.57.10 AM.mp4",
+        "timestamp" : 1797926230.386
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testOpenMiddle()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testOpenMiddle"
+  }
+]

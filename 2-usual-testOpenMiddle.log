@@ -1,0 +1,44 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testOpenMiddle" -resultBundlePath out/2-usual-testOpenMiddle.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/2-usual-testOpenMiddle.xcresult
+
+2026-12-22 07:56:52.871 xcodebuild[4956:21332] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:57:01.767295+0000 ScrollTests-Runner[5242:22481] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 07:57:10.279.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 07:57:10.282.
+Test Suite 'ScrollTests' started at 2026-12-22 07:57:10.282.
+Test Case '-[ScrollTests.ScrollTests testOpenMiddle]' started.
+    t =     0.05s Start Test at 2026-12-22 07:57:10.331
+    t =     0.11s Set Up
+    t =     0.11s     Open com.example.listscrolltest
+    t =     0.11s         Launch com.example.listscrolltest
+    t =     0.11s             Terminate com.example.listscrolltest:3301
+objc[5242]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.XVG7kE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109c28310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.XVG7kE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1097d0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+<unknown>:0: error: -[ScrollTests.ScrollTests testOpenMiddle] : Failed to terminate com.example.listscrolltest:3301: Failed to terminate com.example.listscrolltest:0
+    t =    60.73s Tear Down
+Test Case '-[ScrollTests.ScrollTests testOpenMiddle]' failed (60.759 seconds).
+Test Suite 'ScrollTests' failed at 2026-12-22 07:58:11.089.
+	 Executed 1 test, with 1 failure (0 unexpected) in 60.759 (60.807) seconds
+Test Suite 'ScrollTests.xctest' failed at 2026-12-22 07:58:11.089.
+	 Executed 1 test, with 1 failure (0 unexpected) in 60.759 (60.807) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 07:58:11.090.
+	 Executed 1 test, with 1 failure (0 unexpected) in 60.759 (60.810) seconds
+2026-12-22 07:58:11.300 xcodebuild[4956:21332] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:58:11.301 xcodebuild[4956:21332] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:58:11.305 xcodebuild[4956:21332] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:59:05.361 xcodebuild[4956:21332] [MT] IDETestOperationsObserverDebug: 132.776 elapsed -- Testing started completed.
+2026-12-22 07:59:05.362 xcodebuild[4956:21332] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:59:05.362 xcodebuild[4956:21332] [MT] IDETestOperationsObserverDebug: 132.776 sec, +132.776 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/2-usual-testOpenMiddle.xcresult
+
+Failing tests:
+	ScrollTests.testOpenMiddle()
+
+** TEST EXECUTE FAILED **
+
+Testing started

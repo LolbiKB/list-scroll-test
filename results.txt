@@ -1,0 +1,9 @@
+== 1-control-testOpenMiddle
+SAW the hand is the home screen
+SAW middle: opened row-2479. Report: upside down, 123 days, earlier more
+SAW middle: done. Report: upside down, 123 days, earlier more
+SAW further: opened row-2470. Report: upside down, 123 days, earlier more
+SAW further: done. Report: upside down, 123 days, earlier more
+== 2-usual-testOpenMiddle
+TEST FAILED
+<unknown>:0: error: -[ScrollTests.ScrollTests testOpenMiddle] : Failed to terminate com.example.listscrolltest:3301: Failed to terminate com.example.listscrolltest:0
