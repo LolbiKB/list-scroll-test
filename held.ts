@@ -1,5 +1,5 @@
 // Upside down, a list grows upwards: a row that opens would lift its own first line. This holds that line where it is.
-import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 
 export type Box = { getBoundingClientRect(): { top: number; height: number } };
 export type HeldList = {
@@ -14,36 +14,53 @@ const contentOf = (list: HeldList | null) =>
 const measure = (boxes: Box[]): Measured => boxes.map((box) => [box, box.getBoundingClientRect().height]);
 const growth = (rows: Measured) => rows.reduce((sum, [box, height]) => sum + box.getBoundingClientRect().height - height, 0);
 
+/** Empty room past each end, the last offset the list was put at, and whether it is still on its way there. */
+type Place = { newest: number; past: number; offset?: number; going: boolean };
+/** Long after a phone has drawn a change, for when the list was already in its place and says nothing. */
+const surelyDrawn = 500;
+
+/**
+ * Give the list `props`, and `room` as its padding.
+ *
+ * iOS draws a new layout and obeys scrollToOffset in two steps, and now and then a frame falls between them. So the
+ * place also goes with the layout, as `contentOffset`. `maintainVisibleContentPosition` would move the list from there,
+ * so it waits until the list says it has arrived.
+ */
 export function useHeldRow(list: RefObject<HeldList | null>) {
   /** Where the list is and how tall it is. Its onScroll and onLayout keep these. */
   const at = useRef({ offset: 0, view: 0 }).current;
   const rows = useRef(new Map<string, { box: Box | null; ref: (box: Box | null) => void }>()).current;
   const before = useRef<{ offset: number; rows: Measured } | null>(null);
-  const goal = useRef<number | null>(null);
   // At either end the list cannot move far enough to hold a line, so it gets that much empty room past its last row.
-  const [room, setRoom] = useState({ newest: 0, past: 0 });
-  const make = (next: typeof room, offset: number) => {
-    goal.current = offset;
-    setRoom(next);
-  };
+  const [place, setPlace] = useState<Place>({ newest: 0, past: 0, going: false });
+  const { newest, past, offset, going } = place;
+  // iOS moves only to a contentOffset that differs from the last one it was given, which at first is 0.
+  const put = (next: { newest: number; past: number }, to: number) =>
+    setPlace({ ...next, offset: to === (offset ?? 0) ? to + 0.01 : to, going: true });
 
   // The new heights are read, and the list told, before the change is drawn.
   useLayoutEffect(() => {
     const was = before.current;
     before.current = null;
-    if (was) {
-      const grown = growth(was.rows);
-      const bare = contentOf(list.current) - room.newest - room.past;
-      const offset = was.offset + grown - room.newest;
-      const next = { newest: Math.max(0, -offset), past: Math.max(0, offset + at.view - Math.max(bare, at.view)) };
-      if (next.newest !== room.newest || next.past !== room.past) return make(next, offset + next.newest);
-      if (grown) goal.current = was.offset + grown;
-    }
-    if (goal.current === null) return;
-    list.current?.scrollToOffset({ offset: goal.current, animated: false });
-    at.offset = goal.current;
-    goal.current = null;
+    if (!was) return;
+    const grown = growth(was.rows);
+    const bare = contentOf(list.current) - newest - past;
+    const to = was.offset + grown - newest;
+    const next = { newest: Math.max(0, -to), past: Math.max(0, to + at.view - Math.max(bare, at.view)) };
+    if (grown || next.newest !== newest || next.past !== past) put(next, to + next.newest);
   });
+  // The web takes no contentOffset, and Android's is untried.
+  useLayoutEffect(() => {
+    if (!going || offset === undefined) return;
+    list.current?.scrollToOffset({ offset, animated: false });
+    at.offset = offset;
+  }, [place]);
+  const arrived = () => setPlace((now) => (now.going ? { ...now, going: false } : now));
+  useEffect(() => {
+    if (!going) return;
+    const late = setTimeout(arrived, surelyDrawn);
+    return () => clearTimeout(late);
+  }, [place]);
 
   const tools = useRef({
     at,
@@ -61,16 +78,25 @@ export function useHeldRow(list: RefObject<HeldList | null>) {
     hold(keys: string[]) {
       before.current = { offset: at.offset, rows: measure(keys.flatMap((key) => rows.get(key)?.box ?? [])) };
     },
+    /** Call when the list says where it is. */
+    scrolled: (_offset: number) => {},
     /** Call when the list is still: takes back empty room that is off the screen. */
     trim: () => {},
   }).current;
+  tools.scrolled = (to) => {
+    at.offset = to;
+    if (going && Math.abs(to - offset!) < 1) arrived();
+  };
   tools.trim = () => {
-    const { newest, past } = room;
     const next = {
       newest: at.offset >= newest ? 0 : newest,
       past: at.offset + at.view <= contentOf(list.current) - past ? 0 : past,
     };
-    if (next.newest !== newest || next.past !== past) make(next, at.offset - newest + next.newest);
+    if (next.newest !== newest || next.past !== past) put(next, at.offset - newest + next.newest);
   };
-  return [tools, room] as const;
+  const props = useMemo(() => ({
+    contentOffset: offset === undefined ? undefined : { x: 0, y: offset },
+    maintainVisibleContentPosition: going ? undefined : { minIndexForVisible: 0 },
+  }), [offset, going]);
+  return [tools, { newest, past }, props] as const;
 }

@@ -206,6 +206,22 @@ final class ScrollTests: XCTestCase {
     sleep(2)
     openSome("further")
   }
+  /// Many taps: a row that is late by one frame is late only now and then.
+  func testOpenMany() {
+    back(3)
+    sleep(2)
+    for _ in 0..<12 {
+      let all = rows()
+      let row = all[all.count / 2]
+      tap(row)
+      tap(rows().first { $0.id == row.id } ?? row)
+    }
+    for _ in 0..<6 {
+      let all = rows()
+      tap(all[all.count / 2 + 1])
+      tap(all[all.count / 2 - 1])
+    }
+  }
   func testOpenFirst() {
     for _ in 0..<60 where !report.contains("earlier end") { back(2, XCUIGestureVelocity(3000)) }
     back(6, XCUIGestureVelocity(3000))

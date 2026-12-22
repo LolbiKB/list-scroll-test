@@ -75,7 +75,7 @@ function Screen() {
   const heights = useRef({ list: 0, days: 0 }).current;
   const [marked, setMarked] = useState(false);
   // One row open at a time. `lift` leaves the opened row to rise, so the measure is seen to catch it.
-  const [held, room] = useHeldRow(list);
+  const [held, room, heldProps] = useHeldRow(list);
   const [open, setOpen] = useState<string | null>(null);
   const [lift, setLift] = useState(false);
   const tap = useRef((_: Day) => {});
@@ -125,7 +125,8 @@ function Screen() {
         inverted={flip}
         keyExtractor={(d) => d.date}
         renderItem={({ item }) => <Row day={item} marked={marked} open={open === item.date} tap={onTap} box={held.refOf(item.date)} />}
-        maintainVisibleContentPosition={hold ? { minIndexForVisible: 0 } : undefined}
+        contentOffset={heldProps.contentOffset}
+        maintainVisibleContentPosition={hold ? heldProps.maintainVisibleContentPosition : undefined}
         onLayout={(e) => void (held.at.view = heights.list = e.nativeEvent.layout.height)}
         onContentSizeChange={(_w, h) => void (heights.days = h)}
         scrollEventThrottle={16}
@@ -133,7 +134,7 @@ function Screen() {
         onMomentumScrollBegin={() => setTimeout(() => pages.now('glide'), 150)}
         onMomentumScrollEnd={() => held.trim()}
         onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
-          held.at.offset = contentOffset.y;
+          held.scrolled(contentOffset.y);
           const above = flip ? contentSize.height - layoutMeasurement.height - contentOffset.y : contentOffset.y;
           if (above < -30) pages.now('bounce');
         }}
