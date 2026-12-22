@@ -1,0 +1,121 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testStatusBar" -resultBundlePath out/2-status-testStatusBar.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/2-status-testStatusBar.xcresult
+
+2026-12-22 07:20:41.805 xcodebuild[8238:28152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:20:47.072530+0000 ScrollTests-Runner[8516:29033] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 07:20:57.453.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 07:20:57.455.
+Test Suite 'ScrollTests' started at 2026-12-22 07:20:57.455.
+Test Case '-[ScrollTests.ScrollTests testStatusBar]' started.
+    t =     0.01s Start Test at 2026-12-22 07:20:57.470
+    t =     0.11s Set Up
+    t =     0.11s     Open com.example.listscrolltest
+    t =     0.11s         Launch com.example.listscrolltest
+    t =     0.11s             Terminate com.example.listscrolltest:3982
+    t =     1.86s             Setting up automation session
+objc[8516]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Khdeta/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105e8c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Khdeta/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105ec0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     8.57s             Wait for com.example.listscrolltest to idle
+    t =    10.26s     Waiting 60.0s for "list" Any to exist
+    t =    11.28s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =    11.28s             Checking existence of `"list" Any`
+    t =    11.40s     Waiting 60.0s for "flip" Any to exist
+    t =    12.41s         Checking `Expect predicate `existsNoRetry == 1` for object "flip" Any`
+    t =    12.41s             Checking existence of `"flip" Any`
+    t =    12.46s     Tap "flip" Any
+    t =    12.46s         Wait for com.example.listscrolltest to idle
+    t =    12.47s         Find the "flip" Any
+    t =    12.49s         Check for interrupting elements affecting "flip" Button
+    t =    14.07s         Synthesize event
+    t =    14.47s         Wait for com.example.listscrolltest to idle
+    t =    16.49s     Find the "list" Any
+    t =    16.60s     Find the "list" Any
+    t =    18.64s     Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 498.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 623.5) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    18.64s         Wait for com.apple.springboard to idle
+    t =    18.66s         Find the Application 'com.apple.springboard'
+    t =    18.71s         Check for interrupting elements affecting " " Application
+    t =    18.72s             Wait for com.example.listscrolltest to idle
+    t =    20.14s         Synthesize event
+    t =    20.14s             Find the Application 'com.apple.springboard'
+    t =    20.18s             Find the Application 'com.apple.springboard'
+    t =    20.33s             Find the Application 'com.apple.springboard'
+    t =    20.36s             Find the Application 'com.apple.springboard'
+    t =    20.41s             Find the Application 'com.apple.springboard'
+    t =    21.23s         Wait for com.apple.springboard to idle
+    t =    21.24s     Find the "list" Any
+SAW the hand is the home screen
+    t =    23.24s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    23.25s     Wait for com.apple.springboard to idle
+    t =    23.25s     Find the Application 'com.apple.springboard'
+    t =    23.29s     Check for interrupting elements affecting " " Application
+    t =    23.30s         Wait for com.example.listscrolltest to idle
+    t =    24.58s     Synthesize event
+    t =    24.58s         Find the Application 'com.apple.springboard'
+    t =    24.61s         Find the Application 'com.apple.springboard'
+    t =    24.64s         Find the Application 'com.apple.springboard'
+    t =    24.68s         Find the Application 'com.apple.springboard'
+    t =    24.71s         Find the Application 'com.apple.springboard'
+    t =    26.66s     Wait for com.apple.springboard to idle
+    t =    26.66s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    26.66s     Wait for com.apple.springboard to idle
+    t =    26.67s     Find the Application 'com.apple.springboard'
+    t =    26.71s     Check for interrupting elements affecting " " Application
+    t =    26.72s         Wait for com.example.listscrolltest to idle
+    t =    28.16s     Synthesize event
+    t =    28.17s         Find the Application 'com.apple.springboard'
+    t =    28.21s         Find the Application 'com.apple.springboard'
+    t =    28.25s         Find the Application 'com.apple.springboard'
+    t =    28.28s         Find the Application 'com.apple.springboard'
+    t =    28.34s         Find the Application 'com.apple.springboard'
+    t =    30.30s     Wait for com.apple.springboard to idle
+    t =    30.30s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    30.30s     Wait for com.apple.springboard to idle
+    t =    30.31s     Find the Application 'com.apple.springboard'
+    t =    30.34s     Check for interrupting elements affecting " " Application
+    t =    30.35s         Wait for com.example.listscrolltest to idle
+    t =    31.85s     Synthesize event
+    t =    31.86s         Find the Application 'com.apple.springboard'
+    t =    31.91s         Find the Application 'com.apple.springboard'
+    t =    31.98s         Find the Application 'com.apple.springboard'
+    t =    32.12s         Find the Application 'com.apple.springboard'
+    t =    32.16s         Find the Application 'com.apple.springboard'
+    t =    34.13s     Wait for com.apple.springboard to idle
+    t =    34.14s Find the "list" Any
+    t =    36.06s Find the Application 'com.example.listscrolltest'
+    t =    37.36s Tap Application 'com.example.listscrolltest'[0.00, 0.00] -> (100.5, 20.0)
+    t =    37.36s     Wait for com.example.listscrolltest to idle
+    t =    37.36s     Find the Application 'com.example.listscrolltest'
+    t =    38.69s     Check for interrupting elements affecting "ListScrollTest" Application
+    t =    40.05s     Synthesize event
+    t =    40.05s         Find the Application 'com.example.listscrolltest'
+    t =    41.32s         Find the Application 'com.example.listscrolltest'
+    t =    42.65s         Find the Application 'com.example.listscrolltest'
+    t =    44.28s     Wait for com.example.listscrolltest to idle
+    t =    47.30s Find the "list" Any
+    t =    49.29s Find the StaticText (First Match)
+SAW status bar: first row row-2463, then row-2556. Report: upside down, 123 days, earlier more
+    t =    49.49s Added attachment named 'status bar: first row row-2463, then row'
+    t =    49.50s Tear Down
+Test Case '-[ScrollTests.ScrollTests testStatusBar]' passed (49.744 seconds).
+Test Suite 'ScrollTests' passed at 2026-12-22 07:21:47.214.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.744 (49.759) seconds
+Test Suite 'ScrollTests.xctest' passed at 2026-12-22 07:21:47.215.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.744 (49.760) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 07:21:47.216.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.744 (49.762) seconds
+2026-12-22 07:21:47.364 xcodebuild[8238:28152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:21:47.366 xcodebuild[8238:28152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:21:47.369 xcodebuild[8238:28152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:21:47.787 xcodebuild[8238:28152] [MT] IDETestOperationsObserverDebug: 66.226 elapsed -- Testing started completed.
+2026-12-22 07:21:47.787 xcodebuild[8238:28152] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:21:47.787 xcodebuild[8238:28152] [MT] IDETestOperationsObserverDebug: 66.226 sec, +66.226 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/2-status-testStatusBar.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,10 @@
+== 1-newer-testNewerGrow
+SAW the hand is the home screen
+SAW newer days grew at rest. Report: upside down, 123 days, earlier more
+SAW newer days grew in a glide and under the finger. Report: upside down, 235 days, earlier more
+== 2-status-testStatusBar
+SAW the hand is the home screen
+SAW status bar: first row row-2463, then row-2556. Report: upside down, 123 days, earlier more
+== 3-order-testReadingOrder
+SAW the hand is the home screen
+SAW reading order as on the screen ["row-2502", "row-2503", "row-2504", "row-2505", "row-2506", "row-2507", "row-2508", "row-2509", "row-2510", "row-2511", "row-2512", "row-2513"]. Report: upside down, 123 days, earlier more

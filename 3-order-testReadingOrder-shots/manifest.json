@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "54A620BF-6122-439E-AE58-3D84517F9FB9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "reading order as on the screen [\"row-250_0_CC79FDE9-415C-47C8-9CBF-F03225F31E80.png",
+        "timestamp" : 1797924154.808
+      }
+    ],
+    "testIdentifier" : "ScrollTests/testReadingOrder()",
+    "testIdentifierURL" : "test://com.apple.xcode/Driver/ScrollTests/ScrollTests/testReadingOrder"
+  }
+]
