@@ -7,6 +7,7 @@ public final class RulerModule: Module {
   public func definition() -> ModuleDefinition {
     Name("Ruler")
     Function("start") { DispatchQueue.main.async { Ruler.shared.start() } }
+    Function("mark") { (n: Int) in DispatchQueue.main.async { Ruler.shared.mark(n) } }
   }
 }
 
@@ -26,6 +27,9 @@ final class Ruler: NSObject {
     link = CADisplayLink(target: self, selector: #selector(tick))
     link?.add(to: .main, forMode: .common)
   }
+
+  /// Row `n` was tapped: whatever happens from here on, its first line should stay.
+  func mark(_ n: Int) { lines += String(format: "%.4f,tap,%d\n", CACurrentMediaTime(), n) }
 
   /// time, state (f finger, g glide, - neither), offset, content height, list top, list bottom, then number:top of each row
   @objc private func tick(_ link: CADisplayLink) {

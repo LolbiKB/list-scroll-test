@@ -148,6 +148,50 @@ final class ScrollTests: XCTestCase {
     sleep(5)
     say("earlier days grew at rest")
   }
+  private func tap(_ row: (id: String, frame: CGRect)) {
+    hand.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: box.midX, dy: row.frame.minY + 14)).tap()
+    sleep(2)
+  }
+  /// A row opens and closes, then one above it and one below it open in its place. The numbers say if the tapped one stayed.
+  private func openSome(_ place: String) {
+    let seen = rows().filter { $0.frame.height > 50 }
+    guard seen.count > 6 else { return XCTFail("too few rows") }
+    tap(seen[4])
+    say("\(place): opened \(seen[4].id)")
+    tap(seen[4])
+    tap(seen[4])
+    tap(seen[2])
+    let now = rows().filter { $0.frame.height > 50 }
+    tap(now[min(3, now.count - 1)])
+    tap(now[min(3, now.count - 1)])
+    say("\(place): done")
+  }
+  func testOpenNewest() {
+    for _ in 0..<14 { drag(from: 0.9, to: 0.25, .fast) }
+    sleep(2)
+    openSome("newest")
+    let last = rows().last { $0.frame.height > 50 && $0.frame.minY < box.maxY - 40 }!
+    tap(last)
+    tap(last)
+  }
+  func testOpenMiddle() {
+    back(3)
+    sleep(2)
+    openSome("middle")
+    back(1)
+    sleep(2)
+    openSome("further")
+  }
+  func testOpenFirst() {
+    for _ in 0..<60 where !report.contains("earlier end") { back(2, XCUIGestureVelocity(3000)) }
+    back(6, XCUIGestureVelocity(3000))
+    sleep(2)
+    openSome("first")
+    let first = rows()[0]
+    tap(first)
+    tap(first)
+    say("first day \(first.id)")
+  }
   func testStatusBar() {
     for _ in 0..<3 { drag(from: 0.25, to: 0.9, .slow) }
     let before = top

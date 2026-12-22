@@ -4,9 +4,11 @@ import React, { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useHeld, type Box } from './held';
 import { Pages, type Day, type Speed } from './pages';
 
-requireOptionalNativeModule('Ruler')?.start();
+const ruler = requireOptionalNativeModule('Ruler');
+ruler?.start();
 
 /** 16 cells: dark, light, 12 bits, odd parity, dark. */
 function cellsOf(n: number) {
@@ -24,13 +26,14 @@ const Code = ({ n }: { n: number }) => (
 );
 
 const words = ['Rain, then sun', 'Long walk', 'Market and lunch', 'Reading', 'Garden'];
-const Row = memo(function Row({ day, marked }: { day: Day; marked: boolean }) {
+type RowProps = { day: Day; marked: boolean; open: boolean; tap: (day: Day) => void; box: (view: Box | null) => void };
+const Row = memo(function Row({ day, marked, open, tap, box }: RowProps) {
   const { n, date, kind, extra } = day;
-  const lines = (kind === 'tall' ? 2 : 0) + extra;
+  const lines = (kind === 'tall' ? 2 : 0) + extra + (open ? 4 : 0);
   const thin = kind === 'thin';
   return (
-    <View testID={'row-' + n} style={s.row}>
-      <View style={{ paddingVertical: thin ? 4 : 12, gap: 8 }}>
+    <View ref={box} testID={'row-' + n} style={s.row}>
+      <Pressable onPress={() => tap(day)} style={{ paddingVertical: thin ? 4 : 12, gap: 8 }}>
         <Text style={thin ? s.small : s.text}>{`${date} ${thin ? 'Rest day' : words[n % words.length]}`}</Text>
         {!thin && (
           <View style={s.bar}>
@@ -44,7 +47,7 @@ const Row = memo(function Row({ day, marked }: { day: Day; marked: boolean }) {
         {Array.from({ length: lines }, (_, i) => (
           <Text key={i} style={s.line}>{`Note ${i + 1}`}</Text>
         ))}
-      </View>
+      </Pressable>
       <View style={s.rule} />
     </View>
   );
@@ -71,6 +74,19 @@ function Screen() {
   const list = useRef<FlatList<Day>>(null);
   const heights = useRef({ list: 0, days: 0 }).current;
   const [marked, setMarked] = useState(false);
+  // One row open at a time. `lift` leaves the opened row to rise, so the measure is seen to catch it.
+  const held = useHeld(list);
+  const [open, setOpen] = useState<string | null>(null);
+  const [lift, setLift] = useState(false);
+  const boxes = useRef(new Map<string, (view: Box | null) => void>()).current;
+  const boxOf = (date: string) => boxes.get(date) ?? boxes.set(date, held.row(date)).get(date)!;
+  const tap = useRef((_: Day) => {});
+  tap.current = ({ date, n }) => {
+    if (flip && !lift) held.hold(open && open > date ? [date, open] : [date]);
+    ruler?.mark(n);
+    setOpen(open === date ? null : date);
+  };
+  const onTap = useRef((day: Day) => tap.current(day)).current;
   useEffect(() => {
     setMarked(false);
     const go = setTimeout(() => flip && list.current?.scrollToOffset({ offset: heights.days - heights.list, animated: false }), 400);
@@ -95,6 +111,7 @@ function Screen() {
           <Button id="grow-older" onPress={() => pages.grow('older')} />
           <Button id="grow-in-glide" onPress={() => void (pages.growOn = 'glide')} />
           <Button id="grow-by-finger" onPress={() => void (pages.growOn = 'finger')} />
+          <Button id="lift" on={lift} onPress={() => setLift(!lift)} />
         </View>
         <Text style={s.small} testID="report">{`Report: ${flip ? 'upside down' : 'usual way up'}${hold ? '' : ', hold off'}, ${days.length} days, earlier ${edge}`}</Text>
         <View style={{ height: 16 }}>{marked && <Code n={countCode + days.length} />}</View>
@@ -107,7 +124,7 @@ function Screen() {
         data={data}
         inverted={flip}
         keyExtractor={(d) => d.date}
-        renderItem={({ item }) => <Row day={item} marked={marked} />}
+        renderItem={({ item }) => <Row day={item} marked={marked} open={open === item.date} tap={onTap} box={boxOf(item.date)} />}
         maintainVisibleContentPosition={hold ? { minIndexForVisible: 0 } : undefined}
         onLayout={(e) => void (heights.list = e.nativeEvent.layout.height)}
         onContentSizeChange={(_w, h) => void (heights.days = h)}
@@ -115,6 +132,7 @@ function Screen() {
         onScrollBeginDrag={() => setTimeout(() => pages.now('finger'), 150)}
         onMomentumScrollBegin={() => setTimeout(() => pages.now('glide'), 150)}
         onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
+          held.offset.current = contentOffset.y;
           const above = flip ? contentSize.height - layoutMeasurement.height - contentOffset.y : contentOffset.y;
           if (above < -30) pages.now('bounce');
         }}
