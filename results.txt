@@ -1,0 +1,38 @@
+== 1-goslow-testGoAhead
+SAW the hand is the home screen
+SAW ELSEWHERE on 2561: row-2528 at -30, down to row-2540. Report: planned 182 days ahead, 112 days, earlier more, later more, middle 2534
+SAW ELSEWHERE on 2589: row-2561 at -111, down to row-2571. Report: planned 182 days ahead, 168 days, earlier more, later more, middle 2565
+SAW ELSEWHERE on 2617: row-2589 at 0, down to row-2598. Report: planned 182 days ahead, 168 days, earlier more, later more, middle 2593
+SAW ELSEWHERE on 2645: row-2619 at -38, down to row-2630. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2624
+SAW ELSEWHERE on 2673: row-2645 at 0, down to row-2654. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2649
+SAW ELSEWHERE on 2715: row-2693 at -42, down to row-2703. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2697
+SAW ELSEWHERE on 2673: row-2668 at -4, down to row-2682. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2676
+SAW THERE on 2645: row-2645 at 0, down to row-2654. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2649
+SAW THERE on 2617: row-2617 at 0, down to row-2626. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2621
+SAW THERE on 2589: row-2589 at 0, down to row-2598. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2592
+SAW THERE on 2561: row-2561 at 0, down to row-2570. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2565
+SAW THERE on 2645: row-2645 at 0, down to row-2654. Report: planned 182 days ahead, 168 days, earlier more, later more, middle 2649
+SAW THERE on 2561: row-2561 at 0, down to row-2570. Report: planned 182 days ahead, 168 days, earlier more, later more, middle 2565
+SAW THERE on 2673: row-2673 at 0, down to row-2682. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2676
+SAW THERE on 2589: row-2589 at 0, down to row-2598. Report: planned 182 days ahead, 219 days, earlier more, later end, middle 2592
+SAW THERE at once 2589: row-2589 at 0, down to row-2598. Report: planned 182 days ahead, 112 days, earlier more, later more, middle 2593
+SAW THERE at once 2617: row-2617 at 0, down to row-2626. Report: planned 182 days ahead, 168 days, earlier more, later more, middle 2620
+SAW THERE at once 2645: row-2645 at 0, down to row-2654. Report: planned 182 days ahead, 168 days, earlier more, later more, middle 2649
+SAW ELSEWHERE off 2561: row-2530 at -22, down to row-2544. Report: planned 182 days ahead, Mondays off, 112 days, earlier more, later more, middle 2537
+SAW ELSEWHERE off 2589: row-2561 at -42, down to row-2571. Report: planned 182 days ahead, Mondays off, 168 days, earlier more, later more, middle 2565
+SAW ELSEWHERE off 2617: row-2589 at -65, down to row-2600. Report: planned 182 days ahead, Mondays off, 168 days, earlier more, later more, middle 2593
+SAW ELSEWHERE off 2645: row-2618 at -38, down to row-2631. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2624
+SAW ELSEWHERE off 2673: row-2641 at -30, down to row-2655. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2648
+SAW ELSEWHERE off 2715: row-2691 at 0, down to row-2704. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2697
+SAW ELSEWHERE off 2673: row-2667 at -4, down to row-2683. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2677
+SAW THERE off 2645: row-2645 at 0, down to row-2656. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2649
+SAW THERE off 2617: row-2617 at 0, down to row-2627. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2621
+SAW THERE off 2589: row-2589 at 0, down to row-2599. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2592
+SAW THERE off 2561: row-2561 at 0, down to row-2571. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2565
+SAW THERE off 2645: row-2645 at 0, down to row-2656. Report: planned 182 days ahead, Mondays off, 168 days, earlier more, later more, middle 2649
+SAW THERE off 2561: row-2561 at 0, down to row-2571. Report: planned 182 days ahead, Mondays off, 168 days, earlier more, later more, middle 2565
+SAW ELSEWHERE off 2673: row-2640 at -30, down to row-2654. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2647
+SAW THERE off 2589: row-2589 at 0, down to row-2599. Report: planned 182 days ahead, Mondays off, 219 days, earlier more, later end, middle 2592
+SAW THERE at once 2589: row-2589 at 0, down to row-2599. Report: planned 182 days ahead, Mondays off, 112 days, earlier more, later more, middle 2593
+SAW THERE at once 2617: row-2617 at 0, down to row-2627. Report: planned 182 days ahead, Mondays off, 168 days, earlier more, later more, middle 2621
+SAW THERE at once 2645: row-2645 at 0, down to row-2656. Report: planned 182 days ahead, Mondays off, 168 days, earlier more, later more, middle 2649
