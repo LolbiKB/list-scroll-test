@@ -1,0 +1,6 @@
+== 1-finger-testFlicks
+SAW the hand is the home screen
+SAW flicks. Report: upside down, 459 days, earlier more
+== 2-bounce-testPullPastTheTop
+SAW the hand is the home screen
+SAW pulled: first row row-2442, then row-2436. Report: upside down, 179 days, earlier more
