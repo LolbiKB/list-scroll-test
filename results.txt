@@ -1,0 +1,6 @@
+== 1-held-testOpenFirst
+SAW the hand is the home screen
+SAW first: opened row-1325. Report: upside down, 1244 days, earlier end
+SAW first: done. Report: upside down, 1244 days, earlier end
+SAW first day row-1321. Report: upside down, 1244 days, earlier end
+SAW back at the first day. Report: upside down, 1244 days, earlier end
