@@ -102,10 +102,11 @@ function List({ record, mondays, old, pad }: { record: Record; mondays: boolean;
   useEffect(() => {
     if (!near || busy) return;
     setNear(false);
+    if (!old && rows.at.offset >= rows.at.view) return;
     const next = newestOf(shown) + weeksAhead;
     setLast((was) => Math.max(was, next));
     if (state.future === 'more' && newestOf(state) < next) record.later();
-  }, [near, busy, shown, state, record]);
+  }, [near, busy, shown, state, record, rows, old]);
 
   const stopping = useRef<ReturnType<typeof setTimeout> | null>(null);
   const still = (after: number) => {
