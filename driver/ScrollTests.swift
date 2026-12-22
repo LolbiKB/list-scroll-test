@@ -286,7 +286,8 @@ final class ScrollTests: XCTestCase {
   /// Goes to a coming day, which must then stand at the top: forward, back, far, and as soon as the list opens.
   private func go(_ n: Int, _ how: String) {
     press("go-\(n)")
-    sleep(4)
+    // The furthest takes three pages, each 1.5 s when they are slow.
+    sleep((ProcessInfo.processInfo.environment["PRESS"] ?? "").contains("slow") ? 9 : 4)
     let first = listed().filter { $0.frame.maxY > box.minY + 2 }.min { $0.frame.minY < $1.frame.minY }
     let end = listed().filter { $0.frame.minY < box.maxY }.max { $0.frame.minY < $1.frame.minY }
     let number = { (id: String?) in Int((id ?? "").split(separator: "-").last ?? "") ?? 0 }

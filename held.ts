@@ -7,7 +7,7 @@ export type HeldList = {
   getScrollResponder(): unknown;
 };
 type Measured = [Box, number][];
-/** Everything the list scrolls, as tall as it is now. The list's own report of it comes a moment later. */
+/** Everything the list scrolls, where it is now. The list's own report of it comes a moment later. */
 const innerOf = (list: HeldList | null) =>
   (list?.getScrollResponder() as { getInnerViewRef?(): Box | null } | null)?.getInnerViewRef?.()?.getBoundingClientRect() ?? null;
 const contentOf = (list: HeldList | null) => innerOf(list)?.height ?? 0;
