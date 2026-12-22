@@ -1,0 +1,10 @@
+== 1-usual-testFlicks
+SAW the hand is the home screen
+SAW flicks. Report: usual way up, 459 days, earlier more
+== 2-usual-rest-testRest
+SAW the hand is the home screen
+SAW at rest: row-2443 before 286.3334197998047, after 286.3334197998047. Report: usual way up, 179 days, earlier more
+== 3-usual-newer-testNewerGrow
+SAW the hand is the home screen
+SAW newer days grew at rest. Report: usual way up, 123 days, earlier more
+SAW newer days grew in a glide and under the finger. Report: usual way up, 235 days, earlier more
