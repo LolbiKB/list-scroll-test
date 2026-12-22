@@ -84,8 +84,18 @@ function Screen() {
       held.hold(open && open > date ? [date, open] : [date]);
     }
     ruler?.mark(n);
+    openSeen.current = true;
     setOpen(open === date ? null : date);
   };
+  // An open row closes once it leaves the screen.
+  const openSeen = useRef(false);
+  const seen = useRef((_: Day[]) => {});
+  seen.current = (all) => {
+    const inView = all.some((d) => d.date === open);
+    if (openSeen.current && !inView) setOpen(null);
+    openSeen.current = inView;
+  };
+  const onSeen = useRef(({ viewableItems }: { viewableItems: { item: Day }[] }) => seen.current(viewableItems.map((v) => v.item))).current;
   const onTap = useRef((day: Day) => tap.current(day)).current;
   useEffect(() => {
     setMarked(false);
@@ -138,6 +148,7 @@ function Screen() {
           const above = flip ? contentSize.height - layoutMeasurement.height - contentOffset.y : contentOffset.y;
           if (above < -30) pages.now('bounce');
         }}
+        onViewableItemsChanged={onSeen}
         onStartReached={() => !flip && pages.earlier()}
         onStartReachedThreshold={1}
         onEndReached={() => flip && pages.earlier()}
