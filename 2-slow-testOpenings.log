@@ -1,0 +1,772 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testOpenings" -resultBundlePath out/2-slow-testOpenings.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/2-slow-testOpenings.xcresult
+
+2026-12-22 14:53:17.517 xcodebuild[14633:47706] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 14:53:24.919983+0000 ScrollTests-Runner[15382:49651] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 14:53:32.277.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 14:53:32.278.
+Test Suite 'ScrollTests' started at 2026-12-22 14:53:32.278.
+Test Case '-[ScrollTests.ScrollTests testOpenings]' started.
+    t =     0.02s Start Test at 2026-12-22 14:53:32.298
+    t =     0.34s Set Up
+    t =     0.34s     Open com.example.listscrolltest
+    t =     0.34s         Launch com.example.listscrolltest
+    t =     0.34s             Terminate com.example.listscrolltest:3841
+objc[15382]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.8dUVvU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1097a8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.8dUVvU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1097dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     6.02s             Setting up automation session
+    t =    10.06s             Wait for com.example.listscrolltest to idle
+    t =    11.56s     Waiting 60.0s for "list" Any to exist
+    t =    12.63s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =    12.63s             Checking existence of `"list" Any`
+    t =    12.71s     Waiting 60.0s for "ahead" Any to exist
+    t =    13.78s         Checking `Expect predicate `existsNoRetry == 1` for object "ahead" Any`
+    t =    13.78s             Checking existence of `"ahead" Any`
+    t =    13.80s     Tap "ahead" Any
+    t =    13.80s         Wait for com.example.listscrolltest to idle
+    t =    13.81s         Find the "ahead" Any
+    t =    13.82s         Check for interrupting elements affecting "ahead" Button
+    t =    14.03s         Synthesize event
+    t =    14.41s         Wait for com.example.listscrolltest to idle
+    t =    14.44s     Waiting 60.0s for "slow" Any to exist
+    t =    15.49s         Checking `Expect predicate `existsNoRetry == 1` for object "slow" Any`
+    t =    15.49s             Checking existence of `"slow" Any`
+    t =    15.51s     Tap "slow" Any
+    t =    15.51s         Wait for com.example.listscrolltest to idle
+    t =    15.52s         Find the "slow" Any
+    t =    15.54s         Check for interrupting elements affecting "slow" Button
+    t =    15.62s         Synthesize event
+    t =    15.91s         Wait for com.example.listscrolltest to idle
+    t =    17.92s     Find the "list" Any
+    t =    17.97s     Find the "list" Any
+    t =    18.16s     Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 520.0) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 638.0) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    18.16s         Wait for com.apple.springboard to idle
+    t =    18.19s         Find the Application 'com.apple.springboard'
+    t =    18.26s         Check for interrupting elements affecting " " Application
+    t =    18.27s             Wait for com.example.listscrolltest to idle
+    t =    18.34s         Synthesize event
+    t =    18.35s             Find the Application 'com.apple.springboard'
+    t =    18.38s             Find the Application 'com.apple.springboard'
+    t =    18.42s             Find the Application 'com.apple.springboard'
+    t =    18.45s             Find the Application 'com.apple.springboard'
+    t =    18.49s             Find the Application 'com.apple.springboard'
+    t =    19.26s         Wait for com.apple.springboard to idle
+    t =    19.27s     Find the "list" Any
+SAW the hand is the home screen
+    t =    19.43s Waiting 60.0s for "plan-42" Any to exist
+    t =    20.48s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-42" Any`
+    t =    20.48s         Checking existence of `"plan-42" Any`
+    t =    20.50s Tap "plan-42" Any
+    t =    20.50s     Wait for com.example.listscrolltest to idle
+    t =    20.51s     Find the "plan-42" Any
+    t =    20.54s     Check for interrupting elements affecting "plan-42" Button
+    t =    20.63s     Synthesize event
+    t =    20.94s     Wait for com.example.listscrolltest to idle
+    t =    20.94s Waiting 60.0s for "opened" Any to exist
+    t =    21.98s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    21.98s         Checking existence of `"opened" Any`
+    t =    22.01s Tap "opened" Any
+    t =    22.01s     Wait for com.example.listscrolltest to idle
+    t =    22.01s     Find the "opened" Any
+    t =    22.04s     Check for interrupting elements affecting "opened" Button
+    t =    22.08s     Synthesize event
+    t =    22.38s     Wait for com.example.listscrolltest to idle
+    t =    26.39s Find the StaticText (First Match)
+SAW 42 first. Report: planned 42 days ahead, 56 days, earlier more, later more, middle 2546
+    t =    26.63s Added attachment named '42 first'
+    t =    26.63s Waiting 60.0s for "opened" Any to exist
+    t =    27.68s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    27.68s         Checking existence of `"opened" Any`
+    t =    27.74s Tap "opened" Any
+    t =    27.74s     Wait for com.example.listscrolltest to idle
+    t =    27.76s     Find the "opened" Any
+    t =    27.82s     Check for interrupting elements affecting "opened" Button
+    t =    27.95s     Synthesize event
+    t =    28.26s     Wait for com.example.listscrolltest to idle
+    t =    28.27s Waiting 60.0s for "opened" Any to exist
+    t =    29.28s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    29.28s         Checking existence of `"opened" Any`
+    t =    29.32s Tap "opened" Any
+    t =    29.32s     Wait for com.example.listscrolltest to idle
+    t =    29.33s     Find the "opened" Any
+    t =    29.36s     Check for interrupting elements affecting "opened" Button
+    t =    29.42s     Synthesize event
+    t =    29.73s     Wait for com.example.listscrolltest to idle
+    t =    31.74s Waiting 60.0s for "opened" Any to exist
+    t =    32.80s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    32.80s         Checking existence of `"opened" Any`
+    t =    32.83s Tap "opened" Any
+    t =    32.83s     Wait for com.example.listscrolltest to idle
+    t =    32.84s     Find the "opened" Any
+    t =    32.86s     Check for interrupting elements affecting "opened" Button
+    t =    32.96s     Synthesize event
+    t =    33.26s     Wait for com.example.listscrolltest to idle
+    t =    33.27s Waiting 60.0s for "opened" Any to exist
+    t =    34.33s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    34.33s         Checking existence of `"opened" Any`
+    t =    34.37s Tap "opened" Any
+    t =    34.37s     Wait for com.example.listscrolltest to idle
+    t =    34.38s     Find the "opened" Any
+    t =    34.40s     Check for interrupting elements affecting "opened" Button
+    t =    34.47s     Synthesize event
+    t =    34.78s     Wait for com.example.listscrolltest to idle
+    t =    36.79s Waiting 60.0s for "plan-56" Any to exist
+    t =    37.84s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-56" Any`
+    t =    37.85s         Checking existence of `"plan-56" Any`
+    t =    37.88s Tap "plan-56" Any
+    t =    37.88s     Wait for com.example.listscrolltest to idle
+    t =    37.89s     Find the "plan-56" Any
+    t =    37.91s     Check for interrupting elements affecting "plan-56" Button
+    t =    38.10s     Synthesize event
+    t =    38.42s     Wait for com.example.listscrolltest to idle
+    t =    38.42s Waiting 60.0s for "opened" Any to exist
+    t =    39.48s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    39.48s         Checking existence of `"opened" Any`
+    t =    39.53s Tap "opened" Any
+    t =    39.53s     Wait for com.example.listscrolltest to idle
+    t =    39.54s     Find the "opened" Any
+    t =    39.58s     Check for interrupting elements affecting "opened" Button
+    t =    39.64s     Synthesize event
+    t =    39.95s     Wait for com.example.listscrolltest to idle
+    t =    43.97s Find the StaticText (First Match)
+SAW 56 first. Report: planned 56 days ahead, 56 days, earlier more, later more, middle 2546
+    t =    44.17s Added attachment named '56 first'
+    t =    44.17s Waiting 60.0s for "opened" Any to exist
+    t =    45.21s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    45.21s         Checking existence of `"opened" Any`
+    t =    45.24s Tap "opened" Any
+    t =    45.24s     Wait for com.example.listscrolltest to idle
+    t =    45.25s     Find the "opened" Any
+    t =    45.28s     Check for interrupting elements affecting "opened" Button
+    t =    45.39s     Synthesize event
+    t =    45.70s     Wait for com.example.listscrolltest to idle
+    t =    45.71s Waiting 60.0s for "opened" Any to exist
+    t =    46.74s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    46.75s         Checking existence of `"opened" Any`
+    t =    46.78s Tap "opened" Any
+    t =    46.78s     Wait for com.example.listscrolltest to idle
+    t =    46.79s     Find the "opened" Any
+    t =    46.83s     Check for interrupting elements affecting "opened" Button
+    t =    46.87s     Synthesize event
+    t =    47.18s     Wait for com.example.listscrolltest to idle
+    t =    49.20s Waiting 60.0s for "opened" Any to exist
+    t =    50.21s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    50.21s         Checking existence of `"opened" Any`
+    t =    50.23s Tap "opened" Any
+    t =    50.23s     Wait for com.example.listscrolltest to idle
+    t =    50.24s     Find the "opened" Any
+    t =    50.27s     Check for interrupting elements affecting "opened" Button
+    t =    50.40s     Synthesize event
+    t =    50.72s     Wait for com.example.listscrolltest to idle
+    t =    50.72s Waiting 60.0s for "opened" Any to exist
+    t =    51.76s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    51.77s         Checking existence of `"opened" Any`
+    t =    51.79s Tap "opened" Any
+    t =    51.79s     Wait for com.example.listscrolltest to idle
+    t =    51.80s     Find the "opened" Any
+    t =    51.84s     Check for interrupting elements affecting "opened" Button
+    t =    51.88s     Synthesize event
+    t =    52.18s     Wait for com.example.listscrolltest to idle
+    t =    54.20s Waiting 60.0s for "plan-70" Any to exist
+    t =    55.24s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-70" Any`
+    t =    55.25s         Checking existence of `"plan-70" Any`
+    t =    55.27s Tap "plan-70" Any
+    t =    55.27s     Wait for com.example.listscrolltest to idle
+    t =    55.28s     Find the "plan-70" Any
+    t =    55.29s     Check for interrupting elements affecting "plan-70" Button
+    t =    55.42s     Synthesize event
+    t =    55.73s     Wait for com.example.listscrolltest to idle
+    t =    55.74s Waiting 60.0s for "opened" Any to exist
+    t =    56.78s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    56.78s         Checking existence of `"opened" Any`
+    t =    56.82s Tap "opened" Any
+    t =    56.82s     Wait for com.example.listscrolltest to idle
+    t =    56.83s     Find the "opened" Any
+    t =    56.86s     Check for interrupting elements affecting "opened" Button
+    t =    56.90s     Synthesize event
+    t =    57.20s     Wait for com.example.listscrolltest to idle
+    t =    61.21s Find the StaticText (First Match)
+SAW 70 first. Report: planned 70 days ahead, 56 days, earlier more, later more, middle 2546
+    t =    61.48s Added attachment named '70 first'
+    t =    61.48s Waiting 60.0s for "opened" Any to exist
+    t =    62.55s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    62.55s         Checking existence of `"opened" Any`
+    t =    62.59s Tap "opened" Any
+    t =    62.59s     Wait for com.example.listscrolltest to idle
+    t =    62.59s     Find the "opened" Any
+    t =    62.65s     Check for interrupting elements affecting "opened" Button
+    t =    62.78s     Synthesize event
+    t =    63.11s     Wait for com.example.listscrolltest to idle
+    t =    63.13s Waiting 60.0s for "opened" Any to exist
+    t =    64.14s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    64.15s         Checking existence of `"opened" Any`
+    t =    64.18s Tap "opened" Any
+    t =    64.18s     Wait for com.example.listscrolltest to idle
+    t =    64.20s     Find the "opened" Any
+    t =    64.23s     Check for interrupting elements affecting "opened" Button
+    t =    64.31s     Synthesize event
+    t =    64.61s     Wait for com.example.listscrolltest to idle
+    t =    66.63s Waiting 60.0s for "opened" Any to exist
+    t =    67.68s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    67.68s         Checking existence of `"opened" Any`
+    t =    67.71s Tap "opened" Any
+    t =    67.71s     Wait for com.example.listscrolltest to idle
+    t =    67.72s     Find the "opened" Any
+    t =    67.75s     Check for interrupting elements affecting "opened" Button
+    t =    67.90s     Synthesize event
+    t =    68.22s     Wait for com.example.listscrolltest to idle
+    t =    68.24s Waiting 60.0s for "opened" Any to exist
+    t =    69.27s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    69.28s         Checking existence of `"opened" Any`
+    t =    69.31s Tap "opened" Any
+    t =    69.31s     Wait for com.example.listscrolltest to idle
+    t =    69.33s     Find the "opened" Any
+    t =    69.36s     Check for interrupting elements affecting "opened" Button
+    t =    69.41s     Synthesize event
+    t =    69.73s     Wait for com.example.listscrolltest to idle
+    t =    71.74s Waiting 60.0s for "plan-91" Any to exist
+    t =    72.79s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-91" Any`
+    t =    72.80s         Checking existence of `"plan-91" Any`
+    t =    72.82s Tap "plan-91" Any
+    t =    72.82s     Wait for com.example.listscrolltest to idle
+    t =    72.83s     Find the "plan-91" Any
+    t =    72.85s     Check for interrupting elements affecting "plan-91" Button
+    t =    72.96s     Synthesize event
+    t =    73.26s     Wait for com.example.listscrolltest to idle
+    t =    73.27s Waiting 60.0s for "opened" Any to exist
+    t =    74.28s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    74.28s         Checking existence of `"opened" Any`
+    t =    74.30s Tap "opened" Any
+    t =    74.30s     Wait for com.example.listscrolltest to idle
+    t =    74.31s     Find the "opened" Any
+    t =    74.32s     Check for interrupting elements affecting "opened" Button
+    t =    74.36s     Synthesize event
+    t =    74.66s     Wait for com.example.listscrolltest to idle
+    t =    78.67s Find the StaticText (First Match)
+SAW 91 first. Report: planned 91 days ahead, 56 days, earlier more, later more, middle 2546
+    t =    78.81s Added attachment named '91 first'
+    t =    78.82s Waiting 60.0s for "opened" Any to exist
+    t =    79.86s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    79.86s         Checking existence of `"opened" Any`
+    t =    79.88s Tap "opened" Any
+    t =    79.88s     Wait for com.example.listscrolltest to idle
+    t =    79.88s     Find the "opened" Any
+    t =    79.90s     Check for interrupting elements affecting "opened" Button
+    t =    80.03s     Synthesize event
+    t =    80.35s     Wait for com.example.listscrolltest to idle
+    t =    80.36s Waiting 60.0s for "opened" Any to exist
+    t =    81.38s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    81.38s         Checking existence of `"opened" Any`
+    t =    81.40s Tap "opened" Any
+    t =    81.40s     Wait for com.example.listscrolltest to idle
+    t =    81.40s     Find the "opened" Any
+    t =    81.42s     Check for interrupting elements affecting "opened" Button
+    t =    81.45s     Synthesize event
+    t =    81.75s     Wait for com.example.listscrolltest to idle
+    t =    83.76s Waiting 60.0s for "opened" Any to exist
+    t =    84.85s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    84.85s         Checking existence of `"opened" Any`
+    t =    84.91s Tap "opened" Any
+    t =    84.91s     Wait for com.example.listscrolltest to idle
+    t =    84.92s     Find the "opened" Any
+    t =    84.97s     Check for interrupting elements affecting "opened" Button
+    t =    85.12s     Synthesize event
+    t =    85.44s     Wait for com.example.listscrolltest to idle
+    t =    85.44s Waiting 60.0s for "opened" Any to exist
+    t =    86.44s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    86.44s         Checking existence of `"opened" Any`
+    t =    86.46s Tap "opened" Any
+    t =    86.46s     Wait for com.example.listscrolltest to idle
+    t =    86.47s     Find the "opened" Any
+    t =    86.49s     Check for interrupting elements affecting "opened" Button
+    t =    86.53s     Synthesize event
+    t =    86.83s     Wait for com.example.listscrolltest to idle
+    t =    88.85s Waiting 60.0s for "plan-133" Any to exist
+    t =    89.91s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-133" Any`
+    t =    89.91s         Checking existence of `"plan-133" Any`
+    t =    89.96s Tap "plan-133" Any
+    t =    89.96s     Wait for com.example.listscrolltest to idle
+    t =    89.97s     Find the "plan-133" Any
+    t =    90.01s     Check for interrupting elements affecting "plan-133" Button
+    t =    90.16s     Synthesize event
+    t =    90.46s     Wait for com.example.listscrolltest to idle
+    t =    90.47s Waiting 60.0s for "opened" Any to exist
+    t =    91.51s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    91.51s         Checking existence of `"opened" Any`
+    t =    91.59s Tap "opened" Any
+    t =    91.59s     Wait for com.example.listscrolltest to idle
+    t =    91.60s     Find the "opened" Any
+    t =    91.64s     Check for interrupting elements affecting "opened" Button
+    t =    91.69s     Synthesize event
+    t =    92.01s     Wait for com.example.listscrolltest to idle
+    t =    96.03s Find the StaticText (First Match)
+SAW 133 first. Report: planned 133 days ahead, 56 days, earlier more, later more, middle 2546
+    t =    96.23s Added attachment named '133 first'
+    t =    96.23s Waiting 60.0s for "opened" Any to exist
+    t =    97.28s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    97.28s         Checking existence of `"opened" Any`
+    t =    97.32s Tap "opened" Any
+    t =    97.32s     Wait for com.example.listscrolltest to idle
+    t =    97.33s     Find the "opened" Any
+    t =    97.36s     Check for interrupting elements affecting "opened" Button
+    t =    97.48s     Synthesize event
+    t =    97.80s     Wait for com.example.listscrolltest to idle
+    t =    97.81s Waiting 60.0s for "opened" Any to exist
+    t =    98.91s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =    98.91s         Checking existence of `"opened" Any`
+    t =    98.94s Tap "opened" Any
+    t =    98.94s     Wait for com.example.listscrolltest to idle
+    t =    98.95s     Find the "opened" Any
+    t =    98.97s     Check for interrupting elements affecting "opened" Button
+    t =    99.13s     Synthesize event
+    t =    99.43s     Wait for com.example.listscrolltest to idle
+    t =   101.45s Waiting 60.0s for "opened" Any to exist
+    t =   102.51s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   102.51s         Checking existence of `"opened" Any`
+    t =   102.53s Tap "opened" Any
+    t =   102.53s     Wait for com.example.listscrolltest to idle
+    t =   102.54s     Find the "opened" Any
+    t =   102.57s     Check for interrupting elements affecting "opened" Button
+    t =   102.70s     Synthesize event
+    t =   103.01s     Wait for com.example.listscrolltest to idle
+    t =   103.02s Waiting 60.0s for "opened" Any to exist
+    t =   104.04s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   104.05s         Checking existence of `"opened" Any`
+    t =   104.07s Tap "opened" Any
+    t =   104.07s     Wait for com.example.listscrolltest to idle
+    t =   104.07s     Find the "opened" Any
+    t =   104.10s     Check for interrupting elements affecting "opened" Button
+    t =   104.13s     Synthesize event
+    t =   104.43s     Wait for com.example.listscrolltest to idle
+    t =   106.45s Waiting 60.0s for "plan-182" Any to exist
+    t =   107.50s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-182" Any`
+    t =   107.50s         Checking existence of `"plan-182" Any`
+    t =   107.54s Tap "plan-182" Any
+    t =   107.54s     Wait for com.example.listscrolltest to idle
+    t =   107.54s     Find the "plan-182" Any
+    t =   107.57s     Check for interrupting elements affecting "plan-182" Button
+    t =   107.71s     Synthesize event
+    t =   108.04s     Wait for com.example.listscrolltest to idle
+    t =   108.04s Waiting 60.0s for "opened" Any to exist
+    t =   109.17s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   109.17s         Checking existence of `"opened" Any`
+    t =   109.41s Tap "opened" Any
+    t =   109.41s     Wait for com.example.listscrolltest to idle
+    t =   109.55s     Find the "opened" Any
+    t =   109.61s     Check for interrupting elements affecting "opened" Button
+    t =   109.66s     Synthesize event
+    t =   109.98s     Wait for com.example.listscrolltest to idle
+    t =   114.01s Find the StaticText (First Match)
+SAW 182 first. Report: planned 182 days ahead, 56 days, earlier more, later more, middle 2546
+    t =   114.18s Added attachment named '182 first'
+    t =   114.18s Waiting 60.0s for "opened" Any to exist
+    t =   115.23s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   115.23s         Checking existence of `"opened" Any`
+    t =   115.25s Tap "opened" Any
+    t =   115.25s     Wait for com.example.listscrolltest to idle
+    t =   115.25s     Find the "opened" Any
+    t =   115.27s     Check for interrupting elements affecting "opened" Button
+    t =   115.41s     Synthesize event
+    t =   115.73s     Wait for com.example.listscrolltest to idle
+    t =   115.73s Waiting 60.0s for "opened" Any to exist
+    t =   116.78s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   116.78s         Checking existence of `"opened" Any`
+    t =   116.82s Tap "opened" Any
+    t =   116.82s     Wait for com.example.listscrolltest to idle
+    t =   116.83s     Find the "opened" Any
+    t =   116.86s     Check for interrupting elements affecting "opened" Button
+    t =   116.90s     Synthesize event
+    t =   117.20s     Wait for com.example.listscrolltest to idle
+    t =   119.21s Waiting 60.0s for "opened" Any to exist
+    t =   120.26s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   120.26s         Checking existence of `"opened" Any`
+    t =   120.29s Tap "opened" Any
+    t =   120.29s     Wait for com.example.listscrolltest to idle
+    t =   120.30s     Find the "opened" Any
+    t =   120.32s     Check for interrupting elements affecting "opened" Button
+    t =   120.44s     Synthesize event
+    t =   120.76s     Wait for com.example.listscrolltest to idle
+    t =   120.77s Waiting 60.0s for "opened" Any to exist
+    t =   121.81s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   121.81s         Checking existence of `"opened" Any`
+    t =   121.86s Tap "opened" Any
+    t =   121.86s     Wait for com.example.listscrolltest to idle
+    t =   121.87s     Find the "opened" Any
+    t =   121.90s     Check for interrupting elements affecting "opened" Button
+    t =   121.94s     Synthesize event
+    t =   122.25s     Wait for com.example.listscrolltest to idle
+    t =   124.27s Waiting 60.0s for "mondays" Any to exist
+    t =   125.31s     Checking `Expect predicate `existsNoRetry == 1` for object "mondays" Any`
+    t =   125.31s         Checking existence of `"mondays" Any`
+    t =   125.35s Tap "mondays" Any
+    t =   125.35s     Wait for com.example.listscrolltest to idle
+    t =   125.35s     Find the "mondays" Any
+    t =   125.39s     Check for interrupting elements affecting "mondays" Button
+    t =   125.62s     Synthesize event
+    t =   125.92s     Wait for com.example.listscrolltest to idle
+    t =   125.92s Waiting 60.0s for "plan-42" Any to exist
+    t =   126.94s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-42" Any`
+    t =   126.95s         Checking existence of `"plan-42" Any`
+    t =   126.96s Tap "plan-42" Any
+    t =   126.97s     Wait for com.example.listscrolltest to idle
+    t =   126.97s     Find the "plan-42" Any
+    t =   126.99s     Check for interrupting elements affecting "plan-42" Button
+    t =   127.04s     Synthesize event
+    t =   127.34s     Wait for com.example.listscrolltest to idle
+    t =   127.36s Waiting 60.0s for "opened" Any to exist
+    t =   128.38s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   128.38s         Checking existence of `"opened" Any`
+    t =   128.40s Tap "opened" Any
+    t =   128.40s     Wait for com.example.listscrolltest to idle
+    t =   128.41s     Find the "opened" Any
+    t =   128.43s     Check for interrupting elements affecting "opened" Button
+    t =   128.45s     Synthesize event
+    t =   128.75s     Wait for com.example.listscrolltest to idle
+    t =   132.75s Find the StaticText (First Match)
+SAW 42 off first. Report: planned 42 days ahead, Mondays off, 56 days, earlier more, later more, middle 2561
+    t =   132.89s Added attachment named '42 off first'
+    t =   132.90s Waiting 60.0s for "opened" Any to exist
+    t =   133.91s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   133.91s         Checking existence of `"opened" Any`
+    t =   133.93s Tap "opened" Any
+    t =   133.93s     Wait for com.example.listscrolltest to idle
+    t =   133.93s     Find the "opened" Any
+    t =   133.95s     Check for interrupting elements affecting "opened" Button
+    t =   134.03s     Synthesize event
+    t =   134.32s     Wait for com.example.listscrolltest to idle
+    t =   134.32s Waiting 60.0s for "opened" Any to exist
+    t =   135.34s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   135.34s         Checking existence of `"opened" Any`
+    t =   135.36s Tap "opened" Any
+    t =   135.36s     Wait for com.example.listscrolltest to idle
+    t =   135.37s     Find the "opened" Any
+    t =   135.38s     Check for interrupting elements affecting "opened" Button
+    t =   135.41s     Synthesize event
+    t =   135.71s     Wait for com.example.listscrolltest to idle
+    t =   137.73s Waiting 60.0s for "opened" Any to exist
+    t =   138.74s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   138.74s         Checking existence of `"opened" Any`
+    t =   138.76s Tap "opened" Any
+    t =   138.76s     Wait for com.example.listscrolltest to idle
+    t =   138.77s     Find the "opened" Any
+    t =   138.79s     Check for interrupting elements affecting "opened" Button
+    t =   138.88s     Synthesize event
+    t =   139.18s     Wait for com.example.listscrolltest to idle
+    t =   139.19s Waiting 60.0s for "opened" Any to exist
+    t =   140.24s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   140.25s         Checking existence of `"opened" Any`
+    t =   140.33s Tap "opened" Any
+    t =   140.33s     Wait for com.example.listscrolltest to idle
+    t =   140.35s     Find the "opened" Any
+    t =   140.39s     Check for interrupting elements affecting "opened" Button
+    t =   140.52s     Synthesize event
+    t =   140.82s     Wait for com.example.listscrolltest to idle
+    t =   142.83s Waiting 60.0s for "plan-56" Any to exist
+    t =   143.90s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-56" Any`
+    t =   143.90s         Checking existence of `"plan-56" Any`
+    t =   143.92s Tap "plan-56" Any
+    t =   143.92s     Wait for com.example.listscrolltest to idle
+    t =   143.92s     Find the "plan-56" Any
+    t =   143.94s     Check for interrupting elements affecting "plan-56" Button
+    t =   144.03s     Synthesize event
+    t =   144.33s     Wait for com.example.listscrolltest to idle
+    t =   144.33s Waiting 60.0s for "opened" Any to exist
+    t =   145.34s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   145.35s         Checking existence of `"opened" Any`
+    t =   145.37s Tap "opened" Any
+    t =   145.37s     Wait for com.example.listscrolltest to idle
+    t =   145.37s     Find the "opened" Any
+    t =   145.40s     Check for interrupting elements affecting "opened" Button
+    t =   145.43s     Synthesize event
+    t =   145.73s     Wait for com.example.listscrolltest to idle
+    t =   149.75s Find the StaticText (First Match)
+SAW 56 off first. Report: planned 56 days ahead, Mondays off, 56 days, earlier more, later more, middle 2561
+    t =   149.90s Added attachment named '56 off first'
+    t =   149.90s Waiting 60.0s for "opened" Any to exist
+    t =   150.91s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   150.91s         Checking existence of `"opened" Any`
+    t =   150.94s Tap "opened" Any
+    t =   150.94s     Wait for com.example.listscrolltest to idle
+    t =   150.95s     Find the "opened" Any
+    t =   150.97s     Check for interrupting elements affecting "opened" Button
+    t =   151.11s     Synthesize event
+    t =   151.42s     Wait for com.example.listscrolltest to idle
+    t =   151.42s Waiting 60.0s for "opened" Any to exist
+    t =   152.44s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   152.44s         Checking existence of `"opened" Any`
+    t =   152.48s Tap "opened" Any
+    t =   152.48s     Wait for com.example.listscrolltest to idle
+    t =   152.48s     Find the "opened" Any
+    t =   152.50s     Check for interrupting elements affecting "opened" Button
+    t =   152.53s     Synthesize event
+    t =   152.84s     Wait for com.example.listscrolltest to idle
+    t =   154.86s Waiting 60.0s for "opened" Any to exist
+    t =   155.88s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   155.88s         Checking existence of `"opened" Any`
+    t =   155.90s Tap "opened" Any
+    t =   155.90s     Wait for com.example.listscrolltest to idle
+    t =   155.91s     Find the "opened" Any
+    t =   155.93s     Check for interrupting elements affecting "opened" Button
+    t =   156.05s     Synthesize event
+    t =   156.35s     Wait for com.example.listscrolltest to idle
+    t =   156.35s Waiting 60.0s for "opened" Any to exist
+    t =   157.38s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   157.38s         Checking existence of `"opened" Any`
+    t =   157.41s Tap "opened" Any
+    t =   157.41s     Wait for com.example.listscrolltest to idle
+    t =   157.42s     Find the "opened" Any
+    t =   157.46s     Check for interrupting elements affecting "opened" Button
+    t =   157.49s     Synthesize event
+    t =   157.79s     Wait for com.example.listscrolltest to idle
+    t =   159.79s Waiting 60.0s for "plan-70" Any to exist
+    t =   160.84s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-70" Any`
+    t =   160.84s         Checking existence of `"plan-70" Any`
+    t =   160.87s Tap "plan-70" Any
+    t =   160.87s     Wait for com.example.listscrolltest to idle
+    t =   160.87s     Find the "plan-70" Any
+    t =   160.89s     Check for interrupting elements affecting "plan-70" Button
+    t =   160.99s     Synthesize event
+    t =   161.30s     Wait for com.example.listscrolltest to idle
+    t =   161.31s Waiting 60.0s for "opened" Any to exist
+    t =   162.37s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   162.37s         Checking existence of `"opened" Any`
+    t =   162.41s Tap "opened" Any
+    t =   162.41s     Wait for com.example.listscrolltest to idle
+    t =   162.42s     Find the "opened" Any
+    t =   162.45s     Check for interrupting elements affecting "opened" Button
+    t =   162.49s     Synthesize event
+    t =   162.80s     Wait for com.example.listscrolltest to idle
+    t =   166.81s Find the StaticText (First Match)
+SAW 70 off first. Report: planned 70 days ahead, Mondays off, 56 days, earlier more, later more, middle 2561
+    t =   166.97s Added attachment named '70 off first'
+    t =   166.97s Waiting 60.0s for "opened" Any to exist
+    t =   168.01s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   168.01s         Checking existence of `"opened" Any`
+    t =   168.03s Tap "opened" Any
+    t =   168.03s     Wait for com.example.listscrolltest to idle
+    t =   168.04s     Find the "opened" Any
+    t =   168.06s     Check for interrupting elements affecting "opened" Button
+    t =   168.16s     Synthesize event
+    t =   168.45s     Wait for com.example.listscrolltest to idle
+    t =   168.46s Waiting 60.0s for "opened" Any to exist
+    t =   169.48s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   169.48s         Checking existence of `"opened" Any`
+    t =   169.51s Tap "opened" Any
+    t =   169.51s     Wait for com.example.listscrolltest to idle
+    t =   169.53s     Find the "opened" Any
+    t =   169.57s     Check for interrupting elements affecting "opened" Button
+    t =   169.60s     Synthesize event
+    t =   169.90s     Wait for com.example.listscrolltest to idle
+    t =   171.91s Waiting 60.0s for "opened" Any to exist
+    t =   172.95s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   172.95s         Checking existence of `"opened" Any`
+    t =   172.97s Tap "opened" Any
+    t =   172.97s     Wait for com.example.listscrolltest to idle
+    t =   172.98s     Find the "opened" Any
+    t =   173.01s     Check for interrupting elements affecting "opened" Button
+    t =   173.10s     Synthesize event
+    t =   173.42s     Wait for com.example.listscrolltest to idle
+    t =   173.42s Waiting 60.0s for "opened" Any to exist
+    t =   174.46s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   174.46s         Checking existence of `"opened" Any`
+    t =   174.48s Tap "opened" Any
+    t =   174.48s     Wait for com.example.listscrolltest to idle
+    t =   174.48s     Find the "opened" Any
+    t =   174.50s     Check for interrupting elements affecting "opened" Button
+    t =   174.53s     Synthesize event
+    t =   174.83s     Wait for com.example.listscrolltest to idle
+    t =   176.85s Waiting 60.0s for "plan-91" Any to exist
+    t =   177.88s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-91" Any`
+    t =   177.88s         Checking existence of `"plan-91" Any`
+    t =   177.90s Tap "plan-91" Any
+    t =   177.90s     Wait for com.example.listscrolltest to idle
+    t =   177.91s     Find the "plan-91" Any
+    t =   177.92s     Check for interrupting elements affecting "plan-91" Button
+    t =   178.01s     Synthesize event
+    t =   178.30s     Wait for com.example.listscrolltest to idle
+    t =   178.31s Waiting 60.0s for "opened" Any to exist
+    t =   179.31s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   179.31s         Checking existence of `"opened" Any`
+    t =   179.34s Tap "opened" Any
+    t =   179.34s     Wait for com.example.listscrolltest to idle
+    t =   179.35s     Find the "opened" Any
+    t =   179.37s     Check for interrupting elements affecting "opened" Button
+    t =   179.42s     Synthesize event
+    t =   179.71s     Wait for com.example.listscrolltest to idle
+    t =   183.73s Find the StaticText (First Match)
+SAW 91 off first. Report: planned 91 days ahead, Mondays off, 56 days, earlier more, later more, middle 2561
+    t =   183.88s Added attachment named '91 off first'
+    t =   183.89s Waiting 60.0s for "opened" Any to exist
+    t =   184.91s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   184.91s         Checking existence of `"opened" Any`
+    t =   184.93s Tap "opened" Any
+    t =   184.93s     Wait for com.example.listscrolltest to idle
+    t =   184.93s     Find the "opened" Any
+    t =   184.95s     Check for interrupting elements affecting "opened" Button
+    t =   185.04s     Synthesize event
+    t =   185.34s     Wait for com.example.listscrolltest to idle
+    t =   185.34s Waiting 60.0s for "opened" Any to exist
+    t =   186.39s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   186.39s         Checking existence of `"opened" Any`
+    t =   186.42s Tap "opened" Any
+    t =   186.42s     Wait for com.example.listscrolltest to idle
+    t =   186.43s     Find the "opened" Any
+    t =   186.45s     Check for interrupting elements affecting "opened" Button
+    t =   186.48s     Synthesize event
+    t =   186.78s     Wait for com.example.listscrolltest to idle
+    t =   188.79s Waiting 60.0s for "opened" Any to exist
+    t =   189.84s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   189.85s         Checking existence of `"opened" Any`
+    t =   189.88s Tap "opened" Any
+    t =   189.88s     Wait for com.example.listscrolltest to idle
+    t =   189.89s     Find the "opened" Any
+    t =   189.94s     Check for interrupting elements affecting "opened" Button
+    t =   190.11s     Synthesize event
+    t =   190.41s     Wait for com.example.listscrolltest to idle
+    t =   190.42s Waiting 60.0s for "opened" Any to exist
+    t =   191.45s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   191.45s         Checking existence of `"opened" Any`
+    t =   191.49s Tap "opened" Any
+    t =   191.50s     Wait for com.example.listscrolltest to idle
+    t =   191.50s     Find the "opened" Any
+    t =   191.53s     Check for interrupting elements affecting "opened" Button
+    t =   191.56s     Synthesize event
+    t =   191.87s     Wait for com.example.listscrolltest to idle
+    t =   193.88s Waiting 60.0s for "plan-133" Any to exist
+    t =   194.91s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-133" Any`
+    t =   194.91s         Checking existence of `"plan-133" Any`
+    t =   194.94s Tap "plan-133" Any
+    t =   194.94s     Wait for com.example.listscrolltest to idle
+    t =   194.94s     Find the "plan-133" Any
+    t =   194.96s     Check for interrupting elements affecting "plan-133" Button
+    t =   195.07s     Synthesize event
+    t =   195.38s     Wait for com.example.listscrolltest to idle
+    t =   195.39s Waiting 60.0s for "opened" Any to exist
+    t =   196.43s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   196.43s         Checking existence of `"opened" Any`
+    t =   196.46s Tap "opened" Any
+    t =   196.46s     Wait for com.example.listscrolltest to idle
+    t =   196.47s     Find the "opened" Any
+    t =   196.50s     Check for interrupting elements affecting "opened" Button
+    t =   196.54s     Synthesize event
+    t =   196.85s     Wait for com.example.listscrolltest to idle
+    t =   200.86s Find the StaticText (First Match)
+SAW 133 off first. Report: planned 133 days ahead, Mondays off, 56 days, earlier more, later more, middle 2561
+    t =   201.00s Added attachment named '133 off first'
+    t =   201.00s Waiting 60.0s for "opened" Any to exist
+    t =   202.06s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   202.06s         Checking existence of `"opened" Any`
+    t =   202.10s Tap "opened" Any
+    t =   202.10s     Wait for com.example.listscrolltest to idle
+    t =   202.10s     Find the "opened" Any
+    t =   202.14s     Check for interrupting elements affecting "opened" Button
+    t =   202.23s     Synthesize event
+    t =   202.53s     Wait for com.example.listscrolltest to idle
+    t =   202.53s Waiting 60.0s for "opened" Any to exist
+    t =   203.56s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   203.57s         Checking existence of `"opened" Any`
+    t =   203.59s Tap "opened" Any
+    t =   203.59s     Wait for com.example.listscrolltest to idle
+    t =   203.60s     Find the "opened" Any
+    t =   203.62s     Check for interrupting elements affecting "opened" Button
+    t =   203.65s     Synthesize event
+    t =   203.95s     Wait for com.example.listscrolltest to idle
+    t =   205.97s Waiting 60.0s for "opened" Any to exist
+    t =   207.01s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   207.02s         Checking existence of `"opened" Any`
+    t =   207.04s Tap "opened" Any
+    t =   207.04s     Wait for com.example.listscrolltest to idle
+    t =   207.04s     Find the "opened" Any
+    t =   207.06s     Check for interrupting elements affecting "opened" Button
+    t =   207.14s     Synthesize event
+    t =   207.45s     Wait for com.example.listscrolltest to idle
+    t =   207.45s Waiting 60.0s for "opened" Any to exist
+    t =   208.48s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   208.48s         Checking existence of `"opened" Any`
+    t =   208.50s Tap "opened" Any
+    t =   208.50s     Wait for com.example.listscrolltest to idle
+    t =   208.51s     Find the "opened" Any
+    t =   208.52s     Check for interrupting elements affecting "opened" Button
+    t =   208.57s     Synthesize event
+    t =   208.87s     Wait for com.example.listscrolltest to idle
+    t =   210.88s Waiting 60.0s for "plan-182" Any to exist
+    t =   211.91s     Checking `Expect predicate `existsNoRetry == 1` for object "plan-182" Any`
+    t =   211.91s         Checking existence of `"plan-182" Any`
+    t =   211.93s Tap "plan-182" Any
+    t =   211.93s     Wait for com.example.listscrolltest to idle
+    t =   211.94s     Find the "plan-182" Any
+    t =   211.96s     Check for interrupting elements affecting "plan-182" Button
+    t =   212.07s     Synthesize event
+    t =   212.36s     Wait for com.example.listscrolltest to idle
+    t =   212.37s Waiting 60.0s for "opened" Any to exist
+    t =   213.41s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   213.41s         Checking existence of `"opened" Any`
+    t =   213.45s Tap "opened" Any
+    t =   213.45s     Wait for com.example.listscrolltest to idle
+    t =   213.46s     Find the "opened" Any
+    t =   213.48s     Check for interrupting elements affecting "opened" Button
+    t =   213.51s     Synthesize event
+    t =   213.81s     Wait for com.example.listscrolltest to idle
+    t =   217.83s Find the StaticText (First Match)
+SAW 182 off first. Report: planned 182 days ahead, Mondays off, 56 days, earlier more, later more, middle 2561
+    t =   217.99s Added attachment named '182 off first'
+    t =   217.99s Waiting 60.0s for "opened" Any to exist
+    t =   219.01s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   219.01s         Checking existence of `"opened" Any`
+    t =   219.04s Tap "opened" Any
+    t =   219.04s     Wait for com.example.listscrolltest to idle
+    t =   219.04s     Find the "opened" Any
+    t =   219.06s     Check for interrupting elements affecting "opened" Button
+    t =   219.18s     Synthesize event
+    t =   219.48s     Wait for com.example.listscrolltest to idle
+    t =   219.49s Waiting 60.0s for "opened" Any to exist
+    t =   220.51s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   220.51s         Checking existence of `"opened" Any`
+    t =   220.54s Tap "opened" Any
+    t =   220.54s     Wait for com.example.listscrolltest to idle
+    t =   220.55s     Find the "opened" Any
+    t =   220.56s     Check for interrupting elements affecting "opened" Button
+    t =   220.60s     Synthesize event
+    t =   220.90s     Wait for com.example.listscrolltest to idle
+    t =   222.92s Waiting 60.0s for "opened" Any to exist
+    t =   223.92s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   223.92s         Checking existence of `"opened" Any`
+    t =   223.96s Tap "opened" Any
+    t =   223.96s     Wait for com.example.listscrolltest to idle
+    t =   223.97s     Find the "opened" Any
+    t =   224.00s     Check for interrupting elements affecting "opened" Button
+    t =   224.14s     Synthesize event
+    t =   224.45s     Wait for com.example.listscrolltest to idle
+    t =   224.46s Waiting 60.0s for "opened" Any to exist
+    t =   225.48s     Checking `Expect predicate `existsNoRetry == 1` for object "opened" Any`
+    t =   225.48s         Checking existence of `"opened" Any`
+    t =   225.49s Tap "opened" Any
+    t =   225.50s     Wait for com.example.listscrolltest to idle
+    t =   225.50s     Find the "opened" Any
+    t =   225.52s     Check for interrupting elements affecting "opened" Button
+    t =   225.55s     Synthesize event
+    t =   225.85s     Wait for com.example.listscrolltest to idle
+    t =   227.87s Tear Down
+Test Case '-[ScrollTests.ScrollTests testOpenings]' passed (228.143 seconds).
+Test Suite 'ScrollTests' passed at 2026-12-22 14:57:20.442.
+	 Executed 1 test, with 0 failures (0 unexpected) in 228.143 (228.163) seconds
+Test Suite 'ScrollTests.xctest' passed at 2026-12-22 14:57:20.443.
+	 Executed 1 test, with 0 failures (0 unexpected) in 228.143 (228.165) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 14:57:20.443.
+	 Executed 1 test, with 0 failures (0 unexpected) in 228.143 (228.167) seconds
+2026-12-22 14:57:20.661 xcodebuild[14633:47706] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 14:57:20.667 xcodebuild[14633:47706] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 14:57:20.693 xcodebuild[14633:47706] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 14:57:21.109 xcodebuild[14633:47706] [MT] IDETestOperationsObserverDebug: 243.847 elapsed -- Testing started completed.
+2026-12-22 14:57:21.110 xcodebuild[14633:47706] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 14:57:21.110 xcodebuild[14633:47706] [MT] IDETestOperationsObserverDebug: 243.847 sec, +243.847 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/2-slow-testOpenings.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
