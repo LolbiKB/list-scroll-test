@@ -1,0 +1,7 @@
+== 1-glide-testFlicks
+SAW the hand is the home screen
+SAW flicks. Report: upside down, 459 days, earlier more
+== 2-refused-testRefused
+SAW the hand is the home screen
+SAW refused, first row row-2442. Report: upside down, 123 days, earlier failed
+SAW asked again, first row row-2442. Report: upside down, 179 days, earlier more

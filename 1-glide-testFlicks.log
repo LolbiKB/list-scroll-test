@@ -1,0 +1,369 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/list-scroll-test/list-scroll-test/products/driver/Driver_iphonesimulator27.1-arm64.xctestrun -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC "-only-testing:ScrollTests/ScrollTests/testFlicks" -resultBundlePath out/1-glide-testFlicks.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/1-glide-testFlicks.xcresult
+
+2026-12-22 07:19:23.210 xcodebuild[2881:14825] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:19:35.007692+0000 ScrollTests-Runner[3568:17898] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 07:19:47.225.
+Test Suite 'ScrollTests.xctest' started at 2026-12-22 07:19:47.227.
+Test Suite 'ScrollTests' started at 2026-12-22 07:19:47.227.
+Test Case '-[ScrollTests.ScrollTests testFlicks]' started.
+    t =     0.04s Start Test at 2026-12-22 07:19:47.272
+objc[3568]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.osOPop/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105bb8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.osOPop/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102bc8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.96s Set Up
+    t =     0.97s     Open com.example.listscrolltest
+    t =     0.97s         Launch com.example.listscrolltest
+    t =     3.09s             Setting up automation session
+    t =     7.58s             Wait for com.example.listscrolltest to idle
+    t =     9.03s     Waiting 60.0s for "list" Any to exist
+    t =    10.09s         Checking `Expect predicate `existsNoRetry == 1` for object "list" Any`
+    t =    10.09s             Checking existence of `"list" Any`
+    t =    10.18s     Waiting 60.0s for "flip" Any to exist
+    t =    11.23s         Checking `Expect predicate `existsNoRetry == 1` for object "flip" Any`
+    t =    11.23s             Checking existence of `"flip" Any`
+    t =    11.26s     Tap "flip" Any
+    t =    11.26s         Wait for com.example.listscrolltest to idle
+    t =    11.26s         Find the "flip" Any
+    t =    11.29s         Check for interrupting elements affecting "flip" Button
+    t =    12.86s         Synthesize event
+    t =    13.38s         Wait for com.example.listscrolltest to idle
+    t =    13.49s     Waiting 60.0s for "glide" Any to exist
+    t =    14.53s         Checking `Expect predicate `existsNoRetry == 1` for object "glide" Any`
+    t =    14.53s             Checking existence of `"glide" Any`
+    t =    14.56s     Tap "glide" Any
+    t =    14.56s         Wait for com.example.listscrolltest to idle
+    t =    14.56s         Find the "glide" Any
+    t =    14.59s         Check for interrupting elements affecting "glide" Button
+    t =    16.04s         Synthesize event
+    t =    16.34s         Wait for com.example.listscrolltest to idle
+    t =    18.36s     Find the "list" Any
+    t =    18.41s     Find the "list" Any
+    t =    20.70s     Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 498.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 623.5) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    20.70s         Wait for com.apple.springboard to idle
+    t =    20.86s         Find the Application 'com.apple.springboard'
+    t =    20.93s         Check for interrupting elements affecting " " Application
+    t =    20.95s             Wait for com.example.listscrolltest to idle
+    t =    22.49s         Synthesize event
+    t =    22.50s             Find the Application 'com.apple.springboard'
+    t =    22.54s             Find the Application 'com.apple.springboard'
+    t =    22.58s             Find the Application 'com.apple.springboard'
+    t =    22.61s             Find the Application 'com.apple.springboard'
+    t =    22.65s             Find the Application 'com.apple.springboard'
+    t =    23.48s         Wait for com.apple.springboard to idle
+    t =    23.49s     Find the "list" Any
+SAW the hand is the home screen
+    t =    25.56s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    25.56s     Wait for com.apple.springboard to idle
+    t =    25.57s     Find the Application 'com.apple.springboard'
+    t =    25.63s     Check for interrupting elements affecting " " Application
+    t =    25.64s         Wait for com.example.listscrolltest to idle
+    t =    27.05s     Synthesize event
+    t =    27.06s         Find the Application 'com.apple.springboard'
+    t =    27.09s         Find the Application 'com.apple.springboard'
+    t =    27.14s         Find the Application 'com.apple.springboard'
+    t =    27.17s         Find the Application 'com.apple.springboard'
+    t =    27.20s         Find the Application 'com.apple.springboard'
+    t =    28.05s     Wait for com.apple.springboard to idle
+    t =    28.06s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =    28.07s     Wait for com.apple.springboard to idle
+    t =    28.07s     Find the Application 'com.apple.springboard'
+    t =    28.11s     Check for interrupting elements affecting " " Application
+    t =    28.12s         Wait for com.example.listscrolltest to idle
+    t =    31.32s     Synthesize event
+    t =    31.33s         Find the Application 'com.apple.springboard'
+    t =    31.36s         Find the Application 'com.apple.springboard'
+    t =    31.40s         Find the Application 'com.apple.springboard'
+    t =    31.43s         Find the Application 'com.apple.springboard'
+    t =    31.47s         Find the Application 'com.apple.springboard'
+    t =    31.92s     Wait for com.apple.springboard to idle
+    t =    31.93s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    31.93s     Wait for com.apple.springboard to idle
+    t =    31.93s     Find the Application 'com.apple.springboard'
+    t =    31.97s     Check for interrupting elements affecting " " Application
+    t =    31.98s         Wait for com.example.listscrolltest to idle
+    t =    36.20s     Synthesize event
+    t =    36.21s         Find the Application 'com.apple.springboard'
+    t =    36.24s         Find the Application 'com.apple.springboard'
+    t =    36.28s         Find the Application 'com.apple.springboard'
+    t =    36.33s         Find the Application 'com.apple.springboard'
+    t =    36.37s         Find the Application 'com.apple.springboard'
+    t =    37.94s     Wait for com.apple.springboard to idle
+    t =    37.95s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    37.95s     Wait for com.apple.springboard to idle
+    t =    37.95s     Find the Application 'com.apple.springboard'
+    t =    37.99s     Check for interrupting elements affecting " " Application
+    t =    38.00s         Wait for com.example.listscrolltest to idle
+    t =    39.55s     Synthesize event
+    t =    39.56s         Find the Application 'com.apple.springboard'
+    t =    39.60s         Find the Application 'com.apple.springboard'
+    t =    39.64s         Find the Application 'com.apple.springboard'
+    t =    39.67s         Find the Application 'com.apple.springboard'
+    t =    39.72s         Find the Application 'com.apple.springboard'
+    t =    40.58s     Wait for com.apple.springboard to idle
+    t =    40.58s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =    40.58s     Wait for com.apple.springboard to idle
+    t =    40.59s     Find the Application 'com.apple.springboard'
+    t =    40.64s     Check for interrupting elements affecting " " Application
+    t =    40.65s         Wait for com.example.listscrolltest to idle
+    t =    44.41s     Synthesize event
+    t =    44.42s         Find the Application 'com.apple.springboard'
+    t =    44.46s         Find the Application 'com.apple.springboard'
+    t =    44.50s         Find the Application 'com.apple.springboard'
+    t =    44.53s         Find the Application 'com.apple.springboard'
+    t =    44.57s         Find the Application 'com.apple.springboard'
+    t =    45.03s     Wait for com.apple.springboard to idle
+    t =    45.05s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    45.05s     Wait for com.apple.springboard to idle
+    t =    45.08s     Find the Application 'com.apple.springboard'
+    t =    45.14s     Check for interrupting elements affecting " " Application
+    t =    45.17s         Wait for com.example.listscrolltest to idle
+    t =    49.16s     Synthesize event
+    t =    49.17s         Find the Application 'com.apple.springboard'
+    t =    49.20s         Find the Application 'com.apple.springboard'
+    t =    49.25s         Find the Application 'com.apple.springboard'
+    t =    49.28s         Find the Application 'com.apple.springboard'
+    t =    49.31s         Find the Application 'com.apple.springboard'
+    t =    50.86s     Wait for com.apple.springboard to idle
+    t =    50.87s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    50.87s     Wait for com.apple.springboard to idle
+    t =    50.88s     Find the Application 'com.apple.springboard'
+    t =    50.92s     Check for interrupting elements affecting " " Application
+    t =    50.93s         Wait for com.example.listscrolltest to idle
+    t =    52.51s     Synthesize event
+    t =    52.52s         Find the Application 'com.apple.springboard'
+    t =    52.55s         Find the Application 'com.apple.springboard'
+    t =    52.58s         Find the Application 'com.apple.springboard'
+    t =    52.61s         Find the Application 'com.apple.springboard'
+    t =    52.65s         Find the Application 'com.apple.springboard'
+    t =    53.49s     Wait for com.apple.springboard to idle
+    t =    53.50s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =    53.50s     Wait for com.apple.springboard to idle
+    t =    53.51s     Find the Application 'com.apple.springboard'
+    t =    53.55s     Check for interrupting elements affecting " " Application
+    t =    53.56s         Wait for com.example.listscrolltest to idle
+    t =    56.71s     Synthesize event
+    t =    56.72s         Find the Application 'com.apple.springboard'
+    t =    56.75s         Find the Application 'com.apple.springboard'
+    t =    56.78s         Find the Application 'com.apple.springboard'
+    t =    56.82s         Find the Application 'com.apple.springboard'
+    t =    56.86s         Find the Application 'com.apple.springboard'
+    t =    57.30s     Wait for com.apple.springboard to idle
+    t =    57.31s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    57.31s     Wait for com.apple.springboard to idle
+    t =    57.32s     Find the Application 'com.apple.springboard'
+    t =    57.36s     Check for interrupting elements affecting " " Application
+    t =    57.38s         Wait for com.example.listscrolltest to idle
+    t =    61.50s     Synthesize event
+    t =    61.50s         Find the Application 'com.apple.springboard'
+    t =    61.53s         Find the Application 'com.apple.springboard'
+    t =    61.57s         Find the Application 'com.apple.springboard'
+    t =    61.60s         Find the Application 'com.apple.springboard'
+    t =    61.63s         Find the Application 'com.apple.springboard'
+    t =    63.19s     Wait for com.apple.springboard to idle
+    t =    63.20s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    63.20s     Wait for com.apple.springboard to idle
+    t =    63.21s     Find the Application 'com.apple.springboard'
+    t =    63.25s     Check for interrupting elements affecting " " Application
+    t =    63.25s         Wait for com.example.listscrolltest to idle
+    t =    65.15s     Synthesize event
+    t =    65.16s         Find the Application 'com.apple.springboard'
+    t =    65.19s         Find the Application 'com.apple.springboard'
+    t =    65.23s         Find the Application 'com.apple.springboard'
+    t =    65.27s         Find the Application 'com.apple.springboard'
+    t =    65.30s         Find the Application 'com.apple.springboard'
+    t =    66.14s     Wait for com.apple.springboard to idle
+    t =    66.15s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =    66.15s     Wait for com.apple.springboard to idle
+    t =    66.15s     Find the Application 'com.apple.springboard'
+    t =    66.19s     Check for interrupting elements affecting " " Application
+    t =    66.20s         Wait for com.example.listscrolltest to idle
+    t =    69.84s     Synthesize event
+    t =    69.85s         Find the Application 'com.apple.springboard'
+    t =    69.89s         Find the Application 'com.apple.springboard'
+    t =    69.94s         Find the Application 'com.apple.springboard'
+    t =    69.97s         Find the Application 'com.apple.springboard'
+    t =    70.01s         Find the Application 'com.apple.springboard'
+    t =    70.48s     Wait for com.apple.springboard to idle
+    t =    70.49s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    70.49s     Wait for com.apple.springboard to idle
+    t =    70.50s     Find the Application 'com.apple.springboard'
+    t =    70.54s     Check for interrupting elements affecting " " Application
+    t =    70.55s         Wait for com.example.listscrolltest to idle
+    t =    74.67s     Synthesize event
+    t =    74.67s         Find the Application 'com.apple.springboard'
+    t =    74.71s         Find the Application 'com.apple.springboard'
+    t =    74.76s         Find the Application 'com.apple.springboard'
+    t =    74.80s         Find the Application 'com.apple.springboard'
+    t =    74.85s         Find the Application 'com.apple.springboard'
+    t =    76.46s     Wait for com.apple.springboard to idle
+    t =    76.55s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    76.55s     Wait for com.apple.springboard to idle
+    t =    76.61s     Find the Application 'com.apple.springboard'
+    t =    76.67s     Check for interrupting elements affecting " " Application
+    t =    76.68s         Wait for com.example.listscrolltest to idle
+    t =    78.78s     Synthesize event
+    t =    78.79s         Find the Application 'com.apple.springboard'
+    t =    78.82s         Find the Application 'com.apple.springboard'
+    t =    78.87s         Find the Application 'com.apple.springboard'
+    t =    78.93s         Find the Application 'com.apple.springboard'
+    t =    78.97s         Find the Application 'com.apple.springboard'
+    t =    79.86s     Wait for com.apple.springboard to idle
+    t =    79.87s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =    79.87s     Wait for com.apple.springboard to idle
+    t =    79.88s     Find the Application 'com.apple.springboard'
+    t =    79.93s     Check for interrupting elements affecting " " Application
+    t =    79.94s         Wait for com.example.listscrolltest to idle
+    t =    83.48s     Synthesize event
+    t =    83.49s         Find the Application 'com.apple.springboard'
+    t =    83.52s         Find the Application 'com.apple.springboard'
+    t =    83.57s         Find the Application 'com.apple.springboard'
+    t =    83.61s         Find the Application 'com.apple.springboard'
+    t =    83.65s         Find the Application 'com.apple.springboard'
+    t =    84.10s     Wait for com.apple.springboard to idle
+    t =    84.11s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    84.11s     Wait for com.apple.springboard to idle
+    t =    84.12s     Find the Application 'com.apple.springboard'
+    t =    84.17s     Check for interrupting elements affecting " " Application
+    t =    84.18s         Wait for com.example.listscrolltest to idle
+    t =    88.44s     Synthesize event
+    t =    88.44s         Find the Application 'com.apple.springboard'
+    t =    88.51s         Find the Application 'com.apple.springboard'
+    t =    88.55s         Find the Application 'com.apple.springboard'
+    t =    88.58s         Find the Application 'com.apple.springboard'
+    t =    88.61s         Find the Application 'com.apple.springboard'
+    t =    90.20s     Wait for com.apple.springboard to idle
+    t =    90.20s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    90.20s     Wait for com.apple.springboard to idle
+    t =    90.22s     Find the Application 'com.apple.springboard'
+    t =    90.26s     Check for interrupting elements affecting " " Application
+    t =    90.27s         Wait for com.example.listscrolltest to idle
+    t =    91.89s     Synthesize event
+    t =    91.90s         Find the Application 'com.apple.springboard'
+    t =    91.92s         Find the Application 'com.apple.springboard'
+    t =    91.96s         Find the Application 'com.apple.springboard'
+    t =    91.98s         Find the Application 'com.apple.springboard'
+    t =    92.01s         Find the Application 'com.apple.springboard'
+    t =    92.86s     Wait for com.apple.springboard to idle
+    t =    92.88s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =    92.88s     Wait for com.apple.springboard to idle
+    t =    92.89s     Find the Application 'com.apple.springboard'
+    t =    92.93s     Check for interrupting elements affecting " " Application
+    t =    92.93s         Wait for com.example.listscrolltest to idle
+    t =    96.56s     Synthesize event
+    t =    96.57s         Find the Application 'com.apple.springboard'
+    t =    96.62s         Find the Application 'com.apple.springboard'
+    t =    96.73s         Find the Application 'com.apple.springboard'
+    t =    96.78s         Find the Application 'com.apple.springboard'
+    t =    96.83s         Find the Application 'com.apple.springboard'
+    t =    97.32s     Wait for com.apple.springboard to idle
+    t =    97.34s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    97.34s     Wait for com.apple.springboard to idle
+    t =    97.35s     Find the Application 'com.apple.springboard'
+    t =    97.44s     Check for interrupting elements affecting " " Application
+    t =    97.45s         Wait for com.example.listscrolltest to idle
+    t =   101.70s     Synthesize event
+    t =   101.71s         Find the Application 'com.apple.springboard'
+    t =   101.78s         Find the Application 'com.apple.springboard'
+    t =   101.84s         Find the Application 'com.apple.springboard'
+    t =   101.88s         Find the Application 'com.apple.springboard'
+    t =   101.93s         Find the Application 'com.apple.springboard'
+    t =   103.50s     Wait for com.apple.springboard to idle
+    t =   103.50s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =   103.50s     Wait for com.apple.springboard to idle
+    t =   103.50s     Find the Application 'com.apple.springboard'
+    t =   103.53s     Check for interrupting elements affecting " " Application
+    t =   103.54s         Wait for com.example.listscrolltest to idle
+    t =   105.27s     Synthesize event
+    t =   105.28s         Find the Application 'com.apple.springboard'
+    t =   105.32s         Find the Application 'com.apple.springboard'
+    t =   105.36s         Find the Application 'com.apple.springboard'
+    t =   105.39s         Find the Application 'com.apple.springboard'
+    t =   105.42s         Find the Application 'com.apple.springboard'
+    t =   106.26s     Wait for com.apple.springboard to idle
+    t =   106.27s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =   106.27s     Wait for com.apple.springboard to idle
+    t =   106.27s     Find the Application 'com.apple.springboard'
+    t =   106.30s     Check for interrupting elements affecting " " Application
+    t =   106.31s         Wait for com.example.listscrolltest to idle
+    t =   109.65s     Synthesize event
+    t =   109.65s         Find the Application 'com.apple.springboard'
+    t =   109.68s         Find the Application 'com.apple.springboard'
+    t =   109.72s         Find the Application 'com.apple.springboard'
+    t =   109.76s         Find the Application 'com.apple.springboard'
+    t =   109.80s         Find the Application 'com.apple.springboard'
+    t =   110.25s     Wait for com.apple.springboard to idle
+    t =   110.26s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   110.26s     Wait for com.apple.springboard to idle
+    t =   110.27s     Find the Application 'com.apple.springboard'
+    t =   110.33s     Check for interrupting elements affecting " " Application
+    t =   110.34s         Wait for com.example.listscrolltest to idle
+    t =   114.95s     Synthesize event
+    t =   114.96s         Find the Application 'com.apple.springboard'
+    t =   115.01s         Find the Application 'com.apple.springboard'
+    t =   115.05s         Find the Application 'com.apple.springboard'
+    t =   115.09s         Find the Application 'com.apple.springboard'
+    t =   115.13s         Find the Application 'com.apple.springboard'
+    t =   116.71s     Wait for com.apple.springboard to idle
+    t =   116.72s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =   116.72s     Wait for com.apple.springboard to idle
+    t =   116.72s     Find the Application 'com.apple.springboard'
+    t =   116.79s     Check for interrupting elements affecting " " Application
+    t =   116.80s         Wait for com.example.listscrolltest to idle
+    t =   118.75s     Synthesize event
+    t =   118.76s         Find the Application 'com.apple.springboard'
+    t =   118.80s         Find the Application 'com.apple.springboard'
+    t =   118.84s         Find the Application 'com.apple.springboard'
+    t =   118.88s         Find the Application 'com.apple.springboard'
+    t =   118.94s         Find the Application 'com.apple.springboard'
+    t =   119.79s     Wait for com.apple.springboard to idle
+    t =   119.81s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 404.2) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 811.4) with velocity of 3000.00 pixels per second, and then hold for 0.0 seconds 
+    t =   119.81s     Wait for com.apple.springboard to idle
+    t =   119.81s     Find the Application 'com.apple.springboard'
+    t =   119.84s     Check for interrupting elements affecting " " Application
+    t =   119.86s         Wait for com.example.listscrolltest to idle
+    t =   123.44s     Synthesize event
+    t =   123.45s         Find the Application 'com.apple.springboard'
+    t =   123.50s         Find the Application 'com.apple.springboard'
+    t =   123.55s         Find the Application 'com.apple.springboard'
+    t =   123.59s         Find the Application 'com.apple.springboard'
+    t =   123.62s         Find the Application 'com.apple.springboard'
+    t =   124.08s     Wait for com.apple.springboard to idle
+    t =   124.10s Press Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 435.6) for 0.0 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 748.7) with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =   124.10s     Wait for com.apple.springboard to idle
+    t =   124.10s     Find the Application 'com.apple.springboard'
+    t =   124.18s     Check for interrupting elements affecting " " Application
+    t =   124.20s         Wait for com.example.listscrolltest to idle
+    t =   128.54s     Synthesize event
+    t =   128.55s         Find the Application 'com.apple.springboard'
+    t =   128.61s         Find the Application 'com.apple.springboard'
+    t =   128.66s         Find the Application 'com.apple.springboard'
+    t =   128.70s         Find the Application 'com.apple.springboard'
+    t =   128.74s         Find the Application 'com.apple.springboard'
+    t =   130.33s     Wait for com.apple.springboard to idle
+    t =   132.40s Find the StaticText (First Match)
+SAW flicks. Report: upside down, 459 days, earlier more
+    t =   133.17s Added attachment named 'flicks'
+    t =   133.18s Tear Down
+Test Case '-[ScrollTests.ScrollTests testFlicks]' passed (133.677 seconds).
+Test Suite 'ScrollTests' passed at 2026-12-22 07:22:00.950.
+	 Executed 1 test, with 0 failures (0 unexpected) in 133.677 (133.723) seconds
+Test Suite 'ScrollTests.xctest' passed at 2026-12-22 07:22:00.957.
+	 Executed 1 test, with 0 failures (0 unexpected) in 133.677 (133.730) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 07:22:00.959.
+	 Executed 1 test, with 0 failures (0 unexpected) in 133.677 (133.733) seconds
+2026-12-22 07:22:01.310 xcodebuild[2881:14825] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:22:01.311 xcodebuild[2881:14825] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:22:01.330 xcodebuild[2881:14825] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 07:22:01.708 xcodebuild[2881:14825] [MT] IDETestOperationsObserverDebug: 160.472 elapsed -- Testing started completed.
+2026-12-22 07:22:01.708 xcodebuild[2881:14825] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:22:01.708 xcodebuild[2881:14825] [MT] IDETestOperationsObserverDebug: 160.472 sec, +160.472 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/list-scroll-test/list-scroll-test/out/1-glide-testFlicks.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
