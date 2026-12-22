@@ -1,0 +1,8 @@
+== 1-held-testOpenMiddle
+SAW the hand is the home screen
+SAW middle: opened row-2487. Report: upside down, 123 days, earlier more
+SAW middle: done. Report: upside down, 123 days, earlier more
+SAW further: opened row-2476. Report: upside down, 123 days, earlier more
+SAW further: done. Report: upside down, 123 days, earlier more
+== 2-held-testOpenMany
+SAW the hand is the home screen
