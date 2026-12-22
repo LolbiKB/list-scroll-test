@@ -137,6 +137,26 @@ final class ScrollTests: XCTestCase {
     sleep(2)
     say("newer days grew in a glide and under the finger")
   }
+  /// Newer days grow under the finger while they are just out of sight, so the list still draws them.
+  func testNewerGrowByFinger() {
+    back(2, XCUIGestureVelocity(3000))
+    for _ in 0..<6 {
+      press("grow-by-finger")
+      drag(from: 0.4, to: 0.7, .slow)
+      drag(from: 0.7, to: 0.45, .slow)
+    }
+    sleep(2)
+    say("newer days grew under the finger")
+  }
+  /// Many pages back, then all the way down again.
+  func testLongWayBack() {
+    back(20, XCUIGestureVelocity(3000))
+    sleep(2)
+    say("far back, first row \(top)")
+    for _ in 0..<26 { drag(from: 0.9, to: 0.25, XCUIGestureVelocity(3000)) }
+    sleep(2)
+    say("down again, first row \(top)")
+  }
   /// Earlier days, out of sight above, grow while the list rests.
   func testOlderGrow() {
     sleep(1)

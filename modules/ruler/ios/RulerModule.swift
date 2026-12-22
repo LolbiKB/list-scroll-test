@@ -31,14 +31,14 @@ final class Ruler: NSObject {
   /// Row `n` was tapped: whatever happens from here on, its first line should stay.
   func mark(_ n: Int) { lines += String(format: "%.4f,tap,%d\n", CACurrentMediaTime(), n) }
 
-  /// time, state (f finger, g glide, - neither), offset, content height, list top, list bottom, then number:top of each row
+  /// time, state (f and the finger's place on the screen, g glide, - neither), offset, content height, list top, list bottom, then number:top of each row
   @objc private func tick(_ link: CADisplayLink) {
     if list?.window == nil { list = find() }
     guard let list else { return }
     let frame = list.convert(list.bounds, to: nil)
     var rows: [(Int, CGFloat)] = []
     collect(list, 0, frame, &rows)
-    let state = list.isTracking ? "f" : list.isDecelerating ? "g" : "-"
+    let state = list.isTracking ? String(format: "f%.2f", list.panGestureRecognizer.location(in: nil).y) : list.isDecelerating ? "g" : "-"
     lines += String(format: "%.4f,%@,%.2f,%.2f,%.1f,%.1f", link.timestamp, state, list.contentOffset.y, list.contentSize.height, frame.minY, frame.maxY)
     for (n, y) in rows.sorted(by: { $0.1 < $1.1 }) { lines += String(format: ",%d:%.2f", n, y) }
     lines += "\n"
