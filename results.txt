@@ -1,0 +1,10 @@
+== 1-quick-testQuickFlicks
+SAW the hand is the home screen
+SAW quick flicks. Report: upside down, 291 days, earlier more
+== 2-last-testLastDay
+SAW the hand is the home screen
+SAW last rows ["row-2563", "row-2564"]. Report: upside down, 123 days, earlier more
+SAW back, first row row-2513. Report: upside down, 123 days, earlier more
+== 3-older-testOlderGrow
+SAW the hand is the home screen
+SAW earlier days grew at rest. Report: upside down, 179 days, earlier more
